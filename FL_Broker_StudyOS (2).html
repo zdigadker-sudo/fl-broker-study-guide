@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FL Broker StudyOS — Gold Coast 72-Hr Exam Prep</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+  :root {
+    --bg: #0a0c12;
+    --surface: #12151e;
+    --surface2: #1a1f2e;
+    --border: #252b3b;
+    --accent: #4f8cff;
+    --accent2: #7c5cfc;
+    --green: #22d3a0;
+    --red: #ff5e7a;
+    --yellow: #ffd060;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --card-radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    font-size: 15px;
+  }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.3px;
+  }
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .header-stats span strong { color: var(--text); font-weight: 600; }
+
+  .app { display: flex; height: calc(100vh - 60px); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 268px;
+    min-width: 268px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sidebar-section {
+    padding: 16px 14px 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chapter-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 14px;
+    cursor: pointer;
+    border-radius: 8px;
+    margin: 1px 8px;
+    transition: background 0.15s;
+    font-size: 12.5px;
+    color: var(--muted);
+    border: none;
+    background: transparent;
+    width: calc(100% - 16px);
+    text-align: left;
+  }
+  .chapter-btn:hover { background: var(--surface2); color: var(--text); }
+  .chapter-btn.active {
+    background: linear-gradient(135deg, rgba(79,140,255,0.15), rgba(124,92,252,0.15));
+    color: var(--text);
+    border: 1px solid rgba(79,140,255,0.25);
+  }
+  .chapter-num {
+    width: 26px; height: 26px; border-radius: 6px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    flex-shrink: 0; color: var(--muted);
+  }
+  .chapter-btn.active .chapter-num {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+  }
+  .chapter-title-text { flex: 1; line-height: 1.3; }
+  .chapter-badge {
+    font-size: 10px; background: var(--surface2);
+    padding: 2px 6px; border-radius: 999px; color: var(--muted); flex-shrink: 0;
+  }
+  .ch-progress-bar { height: 2px; background: var(--border); margin: 2px 14px 2px; }
+  .ch-progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--accent)); transition: width 0.3s; }
+
+  /* MAIN */
+  .main { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+  /* MODE BAR */
+  .mode-bar {
+    padding: 0 28px;
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .mode-btn {
+    padding: 14px 22px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .mode-btn:hover { color: var(--text); }
+  .mode-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* CHAPTER HEADER */
+  .chapter-header {
+    padding: 24px 28px 18px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .chapter-meta { display: flex; gap: 16px; font-size: 13px; color: var(--muted); }
+
+  /* ===== LEARN MODE ===== */
+  .learn-wrap {
+    flex: 1;
+    padding: 32px 28px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .learn-container { width: 100%; max-width: 700px; }
+
+  .learn-topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .progress-track {
+    flex: 1; height: 6px; background: var(--border);
+    border-radius: 3px; overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .score-pill {
+    display: flex; gap: 10px; font-size: 13px; font-weight: 600;
+  }
+  .score-pill .c { color: var(--green); }
+  .score-pill .w { color: var(--red); }
+
+  .learn-q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+    padding: 28px;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .q-num-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+  }
+  .learn-q-text {
+    font-size: 16.5px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .choices-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .choice {
+    padding: 14px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: border-color 0.15s, background 0.15s;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--text);
+    text-align: left;
+    width: 100%;
+  }
+  .choice:hover:not(.answered) {
+    border-color: var(--accent);
+    background: rgba(79,140,255,0.06);
+  }
+  .choice.correct { border-color: var(--green); background: rgba(34,211,160,0.07); }
+  .choice.wrong { border-color: var(--red); background: rgba(255,94,122,0.07); }
+  .choice.missed { border-color: rgba(255,208,96,0.4); background: rgba(255,208,96,0.04); }
+  .choice-letter {
+    width: 28px; height: 28px; border-radius: 7px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 12px;
+    flex-shrink: 0; color: var(--muted); text-transform: uppercase;
+    transition: background 0.15s, color 0.15s;
+  }
+  .choice.correct .choice-letter { background: var(--green); color: #0a0c12; }
+  .choice.wrong .choice-letter { background: var(--red); color: white; }
+  .choice.missed .choice-letter { background: rgba(255,208,96,0.6); color: #0a0c12; }
+
+  /* FEEDBACK BOX */
+  .feedback-box {
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 18px;
+    display: none;
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .feedback-box.correct-fb {
+    background: rgba(34,211,160,0.08);
+    border: 1px solid rgba(34,211,160,0.3);
+  }
+  .feedback-box.wrong-fb {
+    background: rgba(255,94,122,0.07);
+    border: 1px solid rgba(255,94,122,0.25);
+  }
+  .feedback-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .feedback-header.correct-h { color: var(--green); }
+  .feedback-header.wrong-h { color: var(--red); }
+  .feedback-answer-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .feedback-answer-lbl {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--green);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .feedback-explanation {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #b0b8cc;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 12px;
+    margin-top: 4px;
+  }
+  .explanation-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .dot-anim span {
+    animation: blink 1.2s infinite;
+    opacity: 0;
+  }
+  .dot-anim span:nth-child(2) { animation-delay: 0.2s; }
+  .dot-anim span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes blink { 0%,80%,100%{opacity:0} 40%{opacity:1} }
+
+  .next-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .next-btn:hover { opacity: 0.88; }
+  .next-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* RESULTS */
+  .results-wrap {
+    max-width: 660px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 48px 28px;
+  }
+  .score-ring {
+    width: 150px; height: 150px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .score-ring svg { width: 150px; height: 150px; }
+  .score-ring circle { fill: none; stroke-width: 10; }
+  .score-ring .track { stroke: var(--surface2); }
+  .score-ring .fill { stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+  .score-number {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-pct { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800; }
+  .score-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .result-breakdown { display: flex; justify-content: center; gap: 16px; margin: 24px 0; flex-wrap: wrap; }
+  .result-stat {
+    padding: 18px 28px;
+    background: var(--surface);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    min-width: 100px;
+  }
+  .result-stat-num { font-family: 'Syne', sans-serif; font-size: 30px; font-weight: 800; }
+  .result-stat-num.g { color: var(--green); }
+  .result-stat-num.r { color: var(--red); }
+  .result-stat-num.b { color: var(--accent); }
+  .result-stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .result-actions { display: flex; gap: 12px; justify-content: center; margin-top: 28px; flex-wrap: wrap; }
+  .result-btn {
+    padding: 12px 28px; border-radius: 10px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+    transition: all 0.15s; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text);
+  }
+  .result-btn:hover { background: var(--surface2); }
+  .result-btn.primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none; color: white;
+  }
+  .result-btn.primary:hover { opacity: 0.9; }
+
+  /* ===== TEST MODE ===== */
+  .test-wrap { padding: 28px; }
+  .test-container { max-width: 700px; margin: 0 auto; }
+  .test-topbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 4px 0 24px;
+  }
+  .test-question {
+    margin-bottom: 24px;
+    background: var(--surface);
+    border-radius: var(--card-radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .test-q-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .test-q-body { padding: 18px 20px; font-size: 15px; line-height: 1.65; }
+  .test-choices { padding: 0 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .test-choice {
+    padding: 12px 16px; border-radius: 9px;
+    border: 1px solid var(--border); cursor: pointer;
+    display: flex; gap: 10px; font-size: 14px; color: var(--text);
+    transition: border-color 0.12s, background 0.12s;
+    text-align: left; background: transparent;
+    width: 100%; align-items: flex-start; line-height: 1.5;
+  }
+  .test-choice:hover { border-color: var(--accent); background: rgba(79,140,255,0.05); }
+  .test-choice.selected { border-color: var(--accent); background: rgba(79,140,255,0.1); }
+  .test-choice.correct { border-color: var(--green); background: rgba(34,211,160,0.08); }
+  .test-choice.wrong { border-color: var(--red); background: rgba(255,94,122,0.08); }
+  .test-choice-lbl {
+    width: 24px; height: 24px; border-radius: 5px;
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 11px;
+    flex-shrink: 0; text-transform: uppercase; color: var(--muted);
+  }
+  .test-choice.selected .test-choice-lbl { background: var(--accent); color: white; }
+  .test-choice.correct .test-choice-lbl { background: var(--green); color: #0a0c12; }
+  .test-choice.wrong .test-choice-lbl { background: var(--red); color: white; }
+  .test-submit-wrap { display: flex; justify-content: center; padding: 8px 0 48px; gap: 12px; }
+  .test-submit {
+    padding: 14px 52px; border-radius: 12px; border: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: white; font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .test-submit:hover { opacity: 0.9; }
+
+  /* EMPTY */
+  .empty-state {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    color: var(--muted); gap: 14px;
+  }
+  .empty-state .big-icon { font-size: 52px; }
+  .empty-state h3 { font-family: 'Syne', sans-serif; font-size: 20px; color: var(--text); }
+  .empty-state p { font-size: 14px; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px;
+    padding: 12px 20px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 13px; z-index: 999;
+    transform: translateY(80px); opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.green { border-color: var(--green); color: var(--green); }
+  .toast.red { border-color: var(--red); color: var(--red); }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  @media(max-width:768px){ .sidebar{display:none;} .header-stats{display:none;} }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">FL Broker StudyOS</div>
+  <div class="header-stats">
+    <span>📚 <strong>18</strong> Chapters</span>
+    <span>❓ <strong>302</strong> Questions</span>
+    <span>✅ <strong id="stat-mastered">0</strong> Mastered</span>
+  </div>
+</header>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="sidebar-section">Chapters</div>
+    <div id="chapter-list"></div>
+  </aside>
+  <main class="main" id="main-content">
+    <div class="empty-state">
+      <div class="big-icon">🎯</div>
+      <h3>Pick a chapter to start</h3>
+      <p>Gold Coast 72-Hr Broker Pre-License</p>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUIZ_DATA = {"1":{"title":"Becoming a Licensed Real Estate Broker","questions":[{"num":1,"text":"A licensee who has held an active sales associate license for two years recently obtained a two-year degree in real estate from an accredited college. In order to receive a broker\u2019s license, they:","choices":{"a":"May waive the 72-hour broker pre-license course and apply for broker status","b":"May submit an application to become a broker providing they are a Florida resident","c":"Must successfully complete the 72-hour broker pre-license course","d":"Must successfully complete the 60-hour broker post-license course"},"correct":"c"},{"num":2,"text":"Applicants for a Florida broker\u2019s license must:","choices":{"a":"Be a Florida resident","b":"Provide a current certification of license history","c":"Become a Florida resident before a broker\u2019s license in granted","d":"Must have been licensed for at least one year as an active sales associate"},"correct":"b"},{"num":3,"text":"What is the status of a broker\u2019s license upon failure to successfully complete the required 60 hours of post-licensing education prior to the first renewal deadline?","choices":{"a":"Voluntary inactive","b":"Involuntary inactive","c":"Suspended","d":"Null and void"},"correct":"d"},{"num":4,"text":"A licensee from one of the states recognized by Florida with mutual recognition, wishes to become licensed in Florida through mutual recognition. They must:","choices":{"a":"Take a 30-question real estate law exam and answer 75% of the questions correctly","b":"Submit proof that they have applied to become a Florida resident and make application to the DBPR","c":"First, take and pass the 14-hour continuing education course","d":"Take a 40-question real estate law exam and answer a minimum of 30 questions correctly"},"correct":"d"},{"num":5,"text":"To become a Florida resident, an applicant must do all of the following EXCEPT:","choices":{"a":"Reside in Florida continuously for a period of four calendar months within the preceding year","b":"Currently reside in Florida with the intention to reside continuously for four months or more","c":"Declare Florida residency so long as the applicant moves to Florida within four months","d":"Take up permanent residence in Florida"},"correct":"b"},{"num":6,"text":"Prerequisites for obtaining a Florida broker\u2019s license include all of the following EXCEPT:","choices":{"a":"Hold an active sales associate license for 24 months during the preceding five years","b":"Receive a salary while holding an active sales associate license in the employ of a governmental agency and performing the duties authorized for real estate licensees","c":"Hold an active sales associate license for at least 24 months during the preceding five years in any other state, territory, or jurisdiction of the U.S. or foreign jurisdiction","d":"Hold an active Florida sales associate license within two of the last five years under the employment of an owner-developer"},"correct":"d"},{"num":7,"text":"Which of the following courses would an applicant have to complete if they held a four-year degree or higher in real estate?","choices":{"a":"45-hour sales post-licensing course","b":"60-hour broker post-licensing course","c":"63-hour sales pre-licensing course","d":"14-hour continuing education course"},"correct":"d"},{"num":8,"text":"Within how many days of receiving an application denial from the FREC may an applicant request a hearing?","choices":{"a":"60 days","b":"6 months","c":"1 year","d":"21 days"},"correct":"d"},{"num":9,"text":"A broker wishes to apply for separate licenses to manage more than one real estate company. What would they apply for?","choices":{"a":"Group licenses","b":"General company license","c":"Multiple licenses","d":"Varied licenses Reicon Publishing, LLC"},"correct":"c"},{"num":10,"text":"What special type of license applies only to sales or broker associates working for an owner- developer on a commission basis?","choices":{"a":"Owner-developer sales license","b":"Subdivision license","c":"Lot license","d":"Group license"},"correct":"d"},{"num":11,"text":"Employees who work for an owner of property would not need to be licensed if they are paid:","choices":{"a":"On a transaction basis","b":"A salary","c":"A commission","d":"A combination salary plus commission"},"correct":"b"},{"num":12,"text":"An active duty service member became a real estate licensee and practiced real estate on the evenings and weekends. Because the service member was on active duty outside the State of Florida, they:","choices":{"a":"Do not need to renew their license for six months after discharge from active duty","b":"Do not need renew their license for two years after returning to Florida","c":"Do not need to renew their license for six months after returning to Florida","d":"Do not need to renew their license for two years after discharge from active duty Reicon Publishing, LLC"},"correct":"d"},{"num":13,"text":"A licensee who is not registered under a real estate brokerage but continues to renew their license is considered to be:","choices":{"a":"Voluntarily active","b":"Involuntary inactive","c":"Voluntary inactive","d":"Involuntary active"},"correct":"c"},{"num":14,"text":"How long can a licensee remain in involuntary inactive status?","choices":{"a":"Four years","b":"One year","c":"Two years","d":"Three years"},"correct":"c"},{"num":15,"text":"A Florida licensee decides to move to another state but wishes to maintain their Florida real estate license. Which situation exists?","choices":{"a":"This is illegal since the licensee is no longer a Florida resident.","b":"The licensee must notify the FREC within 60 days of their non-resident status.","c":"The licensee must surrender their license to FREC within 60 days.","d":"The licensee must notify the FREC within 30 days of their non-resident status."},"correct":"b"}]},"2":{"title":"Opening a Real Estate Office","questions":[{"num":1,"text":"Which type of commercial business organization is owned and controlled by one person?","choices":{"a":"Single proprietorship","b":"Corporation Sole proprietorship","c":"Sole proprietorship","d":"Individual proprietorship"},"correct":"c"},{"num":2,"text":"Two business people form a partnership to buy and sell real estate for the partnership. One of them has a real estate license. For them to be in compliance with Florida statutes:","choices":{"a":"They both must have a real estate license","b":"Neither one of them needs a real estate license","c":"The unlicensed partner must be a limited partner","d":"One of the partners must be a general partner"},"correct":"b"},{"num":3,"text":"When forming a corporation for profit, the charter must accomplish all the following, EXCEPT:","choices":{"a":"Provide an estimate of expected profits","b":"Identify the name of the corporation","c":"List the powers of the corporation","d":"Estimate the life of the corporation"},"correct":"a"},{"num":4,"text":"Which statement is correct regarding the formation of a limited partnership?","choices":{"a":"All partners must be limited partners.","b":"Partners are limited as to the amount of income they may earn.","c":"There must be at least one general partner.","d":"Partners are limited as to the number of hours they can work each month."},"correct":"c"},{"num":5,"text":"In a limited partnership:","choices":{"a":"All partners have limited liability","b":"Limited partners are liable up to the amount of their investment","c":"Every partner must carry the status of a limited partner","d":"Limited partners are limited as to how many hours they work"},"correct":"b"},{"num":7,"text":"Two separate brokerage companies decide to act as partners to build and sell a new subdivision. One brokerage is skilled in the building aspect while another is especially adept at marketing new construction. What should the brokerage companies do to complete this project?","choices":{"a":"Form a new corporation to handle this project","b":"Continue doing business as separate brokerages","c":"Form a limited partnership limited for the duration of the project","d":"Register the project under one of the brokerages"},"correct":"b"},{"num":8,"text":"All the following may register as a real estate brokerage, EXCEPT:","choices":{"a":"Corporation for profit","b":"Sole proprietorship","c":"Limited liability partnership","d":"Corporation sole"},"correct":"d"},{"num":9,"text":"A corporation charter can be dissolved by all the following, EXCEPT:","choices":{"a":"The courts","b":"Bankruptcy","c":"Stockholders","d":"Failure to file an annual report Reicon Publishing, LLC"},"correct":"b"},{"num":10,"text":"A real estate brokerage and title company occupy space on the same floor in an office condominium. The title company holds the real estate company\u2019s escrow account and conducts most of their closings. They share a receptionist and there is no signage inside the building indicating that they are two separate companies. After signing a sales contract, a buyer leaves the real estate office and purchases a title policy from the title company. There was an error on the title policy costing the buyers money. The buyers\u2019 attorney sues both the title company and the real estate brokerage. What is the buyers\u2019 attorney probably asserting?","choices":{"a":"Since the title company holds the real estate companies escrow, they are essentially the same company.","b":"This is an ostensible partnership.","c":"Since both companies participated in the buyers\u2019 transaction, they can be sued for each other\u2019s actions.","d":"Because the two companies are in the same building, the buyer can sue both for mistakes one or the other makes."},"correct":"b"},{"num":11,"text":"A fictitious trade name would include all the following, EXCEPT:","choices":{"a":"A trade name registered with the Division of Corporations of the Department of State","b":"XYZ Realty Company","c":"John Smith Real Estate","d":"Sunshine Real Estate Company"},"correct":"c"},{"num":12,"text":"All of the descriptions listed below meet the definition of a branch office, EXCEPT:","choices":{"a":"A booth at a flea market displaying real estate flyers","b":"An office in addition to the principal office where agents are assigned","c":"A building of stationary construction where real estate transactions are negotiated","d":"A real estate office where closings are conducted Reicon Publishing, LLC"},"correct":"a"},{"num":13,"text":"A broker sets up their brokerage office in their home. Which statement is CORRECT?","choices":{"a":"The broker must place a sign outside of their home that can be easily read and observed.","b":"There are no circumstances that would allow a broker to open an office in their home.","c":"The names of broker associates in the firm must be included on the sign.","d":"A real estate office can be in the home as long as it is not in conflict with local zoning."},"correct":"d"},{"num":14,"text":"A broker encourages their licensees to place their listings on different advertising websites. They further advise the licensees to leave off the brokerage trade name in the ads because the various websites don\u2019t require it. This is:","choices":{"a":"Legal, because the website doesn\u2019t require it","b":"Good business practice that will elicit more calls","c":"An illegal blind ad","d":"Legal, as long as they use the brokerage phone number in the ad"},"correct":"c"},{"num":15,"text":"For a broker to comply with the do-not-call laws, they must do all the following, EXCEPT:","choices":{"a":"Establish written procedures on how to comply with do-not-call laws","b":"Have a system in place to allow the brokerage to monitor and enforce compliance with the do-not-call laws","c":"Maintain a company-specific do-not-call list","d":"Update the do-not-call list just when they register a new branch office"},"correct":"d"}]},"3":{"title":"Owning, Managing, and Supervising a Real Estate Office","questions":[{"num":1,"text":"Which type of expense would not be considered an initial start-up expense?","choices":{"a":"Commission splits","b":"Errors and omissions insurance","c":"Office rental","d":"Local board dues"},"correct":"a"},{"num":2,"text":"Income projections will not depend on:","choices":{"a":"Scope of the company operations","b":"General market conditions","c":"Square footage of the office","d":"Projected productivity of the agents"},"correct":"c"},{"num":3,"text":"Start-up costs should also include:","choices":{"a":"One years\u2019 worth of expected expenses in reserves","b":"Ninety days of expected expenses in reserves","c":"Two years\u2019 worth of expected expenses in reserves","d":"Thirty days of expected utility expenses in reserves"},"correct":"a"},{"num":4,"text":"How would a broker compensate a sales associate who is hired as an independent contractor?","choices":{"a":"Commission, without any withholding","b":"Commission, with federal and Social Security tax withheld","c":"Salary","d":"Hourly"},"correct":"a"},{"num":5,"text":"How would an unlicensed employee of a real estate broker normally be compensated?","choices":{"a":"A percentage of each transaction price","b":"Hourly wage or salary","c":"Commission","d":"Sliding scale commission"},"correct":"b"},{"num":7,"text":"All the following are advantages of a franchise, EXCEPT:","choices":{"a":"Formal training programs","b":"Technology benefits","c":"Amount of control and operational freedom","d":"National recognition"},"correct":"c"},{"num":8,"text":"Which of the following would not be included in a policy and procedures manual?","choices":{"a":"Office rent","b":"Job descriptions","c":"Employment policies","d":"Sales associate responsibilities"},"correct":"a"},{"num":9,"text":"Which type of accounting system only records income and expenses when paid or received, not when a contract occurs, or an expense was incurred?","choices":{"a":"Accrual accounting","b":"Simultaneous accounting","c":"Cash accounting","d":"Credit accounting"},"correct":"c"},{"num":10,"text":"A broker in a large brokerage firm records all transactions on the date they occur; income on the date of the contract and expenses at the time the charge is incurred. What method of accounting is the brokerage firm using?","choices":{"a":"Just-in-time accounting","b":"Accrual accounting","c":"Cash accounting","d":"Transaction accounting Reicon Publishing, LLC"},"correct":"b"}]},"4":{"title":"Escrow Management","questions":[{"num":1,"text":"Into which of the following depository institutions may Florida brokers deposit escrow funds?","choices":{"a":"A bank in the Grand Cayman Island","b":"The brokers operating or personal accounts in the state of Florida","c":"Any escrow account held in a federally or state operated bank anywhere in the U.S.","d":"Any commercial bank, savings association, credit union, or title company with trust power within the state of Florida"},"correct":"d"},{"num":2,"text":"A licensee receives a post-dated check from a buyer. Which statement is correct?","choices":{"a":"The licensee should not accept the check since post-dated checks are not enforceable by the courts.","b":"The licensee must turn over the post-dated check to the broker immediately for safekeeping until the maturity date of the check, then deposit it within three business days.","c":"The licensee may not accept a post-dated check from the buyer under any condition.","d":"The licensee must have the seller\u2019s approval to accept a post-dated check."},"correct":"d"},{"num":3,"text":"Commingling occurs when the broker places brokerage or personal funds into a sales escrow account above what limit?","choices":{"a":"$2,000","b":"$5,000","c":"$6,000","d":"$1,000"},"correct":"d"},{"num":4,"text":"When escrow funds are forwarded to a title company or escrow attorney:","choices":{"a":"A disclosure does not need to be communicated to the seller or agent.","b":"Verbal communication between the licensee with the seller or their agent will suffice.","c":"The name of the title company or escrow attorney, address, and telephone number must be stated in the contract.","d":"The seller must be notified within five days."},"correct":"c"},{"num":5,"text":"Failure to account occurs when the broker does not:","choices":{"a":"Pay a referral to an attorney who gave the broker a name of one of their clients who listed with the broker","b":"Pay commission when earned to an unlicensed individual who actively participated in the transaction","c":"Pay commission when earned to any cooperating brokers who actively participated in the transaction","d":"Pay a referral to a past customer who the broker represented in a single agency relationship"},"correct":"c"},{"num":6,"text":"Which of the following describes the correct way to deposit escrow funds immediately?","choices":{"a":"The licensee must turn the funds over to the broker the next day and the broker has three days to make the deposit.","b":"The licensee must turn the funds over to the broker the next business day and the broker is required to make the deposit within three business days.","c":"The licensee must deposit the funds into their personal account and write a check to the broker to deposit within three business days.","d":"If the check is made in the licensee\u2019s name, the licensee must deposit it in their personal account and write a check to the broker within one business day."},"correct":"b"},{"num":7,"text":"Escrow disputes need to be communicated to FREC in writing within what timeframe?","choices":{"a":"15 calendar days","b":"30 calendar days","c":"15 business days","d":"30 business days"},"correct":"c"},{"num":8,"text":"What action would a broker take in the event of an escrow dispute, where the broker believes they are entitled to a portion or all of the escrowed funds?","choices":{"a":"Request arbitration","b":"Request an escrow disbursement order","c":"File a bill of interpleader","d":"File a declaratory decree Reicon Publishing, LLC"},"correct":"d"},{"num":9,"text":"Which of the following circumstances relating to an escrow deposit dispute requires FREC communication?","choices":{"a":"A buyer cancels during the rescission period of a condominium purchase.","b":"A buyer is purchasing a property from HUD.","c":"The contract explicitly states it is subject to financing.","d":"The seller refuses to show up at the closing and sign."},"correct":"d"},{"num":10,"text":"What is the broker required to do when a buyer and seller settle before FREC issues an EDO?","choices":{"a":"Take no further action, as the conflict has been resolved","b":"Notify FREC in writing within 15 business days","c":"Notify FREC in writing within ten business days","d":"Notify FREC in writing within ten days"},"correct":"c"},{"num":11,"text":"Which of the following is not considered conversion?","choices":{"a":"Placing the deposit in the broker\u2019s account within two business days","b":"Shortage in the escrow account","c":"Failure to account","d":"Commingling or intermingling"},"correct":"b"},{"num":12,"text":"What are the requirements for handling unclaimed escrow funds?","choices":{"a":"The broker may keep the unclaimed escrow funds after faithful attempts of trying to locate the buyer after 90 days have elapsed.","b":"The broker should do nothing and continue to hold the funds for up to one year, and then deposit them with unclaimed escrow funds with the Department of Financial Services.","c":"The broker should surrender the unclaimed escrow funds to the Department of Financial Services immediately after the closing date.","d":"The broker should maintain the escrowed funds for five years, and then turn them over to the unclaimed escrow funds as directed by the Department of Financial Services."},"correct":"b"},{"num":13,"text":"Sales Associate Smith got a binder deposit on Friday and turned it into the broker\u2019s office the same day. Taking into consideration that Monday is a federal holiday, when is the broker required to deposit the money into the escrow account?","choices":{"a":"Tuesday","b":"Wednesday","c":"Thursday","d":"Friday Reicon Publishing, LLC"},"correct":"b"},{"num":14,"text":"A binder deposit check is written to the sales associate\u2019s name and the customer is away on extended travel and not available. What is an acceptable practice on the part of the sales associate?","choices":{"a":"Deposit the check into their own account and write a check to the brokerage","b":"Endorse the check to the brokerage and immediately give it to the broker","c":"Communicate it to the seller\u2019s broker and suggest they wait until it can be corrected","d":"Destroy the check and wait for the buyer to issue a new check"},"correct":"b"},{"num":15,"text":"What action would a broker take in the event of an escrow dispute where they do not intend to make a claim against the escrow funds?","choices":{"a":"Request arbitration","b":"Request an escrow disbursement order","c":"File a bill of interpleader","d":"File a declaratory decree"},"correct":"a"},{"num":16,"text":"Within how many days of receipt of the condominium documents may a buyer of a residential condominium cancel the contract with written notice for new and resale condominiums?","choices":{"a":"15 days for new or resale condominiums","b":"15 days for new condominiums and 3 days for resale condominiums","c":"3 days for new or resale condominiums","d":"3 days for new condominiums and 15 days for resale condominiums"},"correct":null},{"num":17,"text":"A broker deposited a binder deposit according to the FREC rules for \u201cimmediately.\u201d The check was returned with insufficient funds (NSF). Which statement is correct?","choices":{"a":"The broker is not responsible for the funds.","b":"The broker is responsible for the funds but can be reimbursed from the Real Estate Recovery Fund.","c":"The broker is guilty of failure to account.","d":"The broker may use the brokerage funds to cover the check."},"correct":null},{"num":18,"text":"A buyer provides a binder deposit that includes securities that are to be converted over to cash. What should the broker do?","choices":{"a":"Explain to the buyer that securities may not be used as a binder deposit.","b":"Tell the buyer to sell the securities before providing a binder deposit.","c":"Accept the securities with the seller\u2019s permission and make the conversion to cash at the earliest practical time, with immediate deposit of the proceeds.","d":"Purchase the securities from the buyer and provide cash as the binder deposit."},"correct":null},{"num":19,"text":"Up to how much of the broker\u2019s personal or brokerage funds may be maintained in the broker\u2019s escrow sales and property management accounts to keep the accounts open or pay service charges?","choices":{"a":"$1,000 in the sales account; $1,000 in the property management account","b":"$1,000 in the sales account; $5,000 in the property management account","c":"$5,000 in the sales account; $1,000 in the property management account","d":"No amount of the broker\u2019s personal or brokerage funds may commingle with escrow accounts"},"correct":null},{"num":20,"text":"The Florida Residential Landlord and Tenant Act provides clear provisions for how landlords should handle deposits or advance rents received by tenants. All of the following are permissible options, EXCEPT:","choices":{"a":"Keep the funds in a separate non-interest- bearing account","b":"Keep the funds in an interest-bearing account where the tenant receives a percentage of the interest","c":"Keep the funds in the landlord\u2019s account as long as they post a surety bond","d":"Keep the funds in the landlord\u2019s account for rental receipts and operating expenses with the tenant\u2019s written permission Reicon Publishing, LLC"},"correct":null}]},"5":{"title":"Office Inspections, Discipline, and the Real Estate Recovery Fund","questions":[{"num":1,"text":"A DBPR investigator can do all the following, EXCEPT:","choices":{"a":"Issue a Notice of Noncompliance","b":"Suspend the office registration","c":"Issue a citation","d":"Open a complaint"},"correct":"b"},{"num":2,"text":"The probable cause panel is made up of two members from the:","choices":{"a":"Division of Real Estate (DRE)","b":"Department of Business and Professional Regulations (DBPR)","c":"Department of Administrative Hearings (DOAH)","d":"Florida Real Estate Commission (FREC)"},"correct":"d"},{"num":3,"text":"The DBPR investigates complaints against licensees that are only:","choices":{"a":"Written","b":"Legally sufficient","c":"Alleged by other licensees","d":"Initiated by attorneys"},"correct":"b"},{"num":4,"text":"A DBPR investigator may do all the following after gathering the pertinent information to a complaint, EXCEPT:","choices":{"a":"Dismiss the case","b":"Send the case to the probable cause panel","c":"Make a report with personal recommendations","d":"Initiate a citation to the licensee"},"correct":"c"},{"num":5,"text":"The probable cause panel can initiate all the actions below, EXCEPT:","choices":{"a":"Dismiss the case","b":"Dismiss the case with a letter of guidance","c":"Fine a licensee for a second offense","d":"Find probable cause"},"correct":"c"},{"num":6,"text":"A licensee must complete and return an Election of Rights form once they have received an administrative complaint. Their response may include all the following, EXCEPT:","choices":{"a":"Request an informal hearing","b":"Disregard the complaint if it is untrue","c":"Negotiate a stipulation","d":"Request a formal hearing"},"correct":"b"},{"num":8,"text":"If a licensee disagrees with the charges brought against them by the FREC, they would request:","choices":{"a":"A dismissal of all charges","b":"An informal hearing","c":"Their attorney to file a writ of mandamus","d":"A formal hearing"},"correct":"d"},{"num":9,"text":"Once an administrative law judge has assembled the findings of fact and conclusions of law in a case, and submitted them to FREC, the Commission will:","choices":{"a":"Impose the administrative penalty issued by the administrative law judge","b":"Submit the administrative law judge\u2019s findings to all FREC members","c":"Submit the administrative law judge\u2019s findings to all FREC members except those on final order panel","d":"Submit the administrative law judge\u2019s findings to all FREC members except those on the probable cause panel"},"correct":"d"},{"num":10,"text":"When the only broker in the office has their license suspended or revoked, the licenses of all the sales and broker associates automatically revert to:","choices":{"a":"Cancelled","b":"Null and void","c":"Involuntary inactive","d":"Voluntary inactive"},"correct":"c"},{"num":11,"text":"The FREC can impose all of the following penalties on its licensees for violation of 61J2 and F.S. 475, EXCEPT:","choices":{"a":"Require additional education courses","b":"Impose a prison term","c":"Permanently revoke their license","d":"Place the licensee on probation Reicon Publishing, LLC"},"correct":"b"},{"num":12,"text":"What is the maximum fine the FREC can impose on a licensee for any one violation?","choices":{"a":"$50,000","b":"$5,000","c":"$500","d":"$150,000"},"correct":"b"},{"num":13,"text":"A licensee who is found guilty of a crime, regardless of adjudication, must notify the Commission:","choices":{"a":"Within 30 days after sentencing by the courts","b":"Within 30 days of being found guilty","c":"Within 60 days","d":"Never, because the courts will notify the FREC"},"correct":"b"},{"num":14,"text":"What was the Real Estate Recovery Fund created to do?","choices":{"a":"Reimburse licensees that don\u2019t receive their full commissions from their brokers","b":"Reimburse persons that have suffered a financial loss as a result of a licensee\u2019s actions","c":"Reimburse brokers that aren\u2019t able to collect their full commissions","d":"Reimburse buyers for costs incurred during a transaction that fails to close Reicon Publishing, LLC"},"correct":"b"},{"num":15,"text":"What is one instance where a licensee can recover damages from the Real Estate Recovery fund?","choices":{"a":"When a broker has had damages awarded against them in a civil action because of following an Escrow Disbursement Order (EDO).","b":"A licensee acting as their own agent relies on untruthful statements from the seller about the condition of the property.","c":"A licensee acting as the listing agent for their own property suffers monetary damages because of the buyer defaulting on the contract.","d":"A licensee whose license is in involuntary active status can collect late fee charges to renew their license."},"correct":"a"}]},"6":{"title":"Overview of Real Estate Valuation","questions":[{"num":1,"text":"Which value estimate is the most common objective of a real estate appraisal?","choices":{"a":"Investment value","b":"Liquidation value","c":"Market value","d":"Assessed value"},"correct":"c"},{"num":2,"text":"Which statement is correct regarding real estate licensees performing valuation services?","choices":{"a":"A real estate licensee who is not a certified appraiser may provide a comparative market analysis (CMA) or broker price opinion (BPO) without violating F.S. 475.","b":"An actively licensed sales associate may receive payment for a CMA or BPO directly from the customer.","c":"A real estate licensee who is not a certified appraiser may perform an appraisal involving a federally related transaction.","d":"An active licensee who is not a state certified appraiser may offer an opinion of real property value to acquire a listing and refer to it as an \u201cappraisal.\u201d"},"correct":"a"},{"num":3,"text":"The highest and best use of a parcel of land is the use that:","choices":{"a":"Determines the largest building that can be built on the site","b":"Produces the highest total income to the owner","c":"Requires the highest investment to develop","d":"Produces the highest return among all competing uses that meet certain conditions"},"correct":"d"},{"num":4,"text":"What does the function of an appraisal pertain to?","choices":{"a":"Type of value to be estimated","b":"Intended use of the appraiser by the client","c":"Property rights to be appraised","d":"Objective of the appraisal"},"correct":"b"},{"num":5,"text":"For appraisal purposes, how is market value defined?","choices":{"a":"The amount that should be paid in a transaction","b":"The amount asked for in a listing","c":"The price paid in a particular transaction d. The amount finally decided upon by a buyer and seller"},"correct":"a"},{"num":7,"text":"Reconciliation and selection of a final estimate of value by an appraiser:","choices":{"a":"Is based on the average of the adjusted sale price","b":"Is a subjective weighting of the results of various estimates of value","c":"Does not require personal judgement of the appraiser","d":"Is not required"},"correct":"b"},{"num":8,"text":"What is the primary result of every appraisal?","choices":{"a":"An estimate of the cost to replace a property as of a given date in the current market","b":"The price of property rights in a given market","c":"An estimate of the value of property rights as of a given date","d":"An average price for comparable property rights in a similar market"},"correct":"c"},{"num":9,"text":"Which statement is incorrect?","choices":{"a":"Banks are concerned with loan value.","b":"Accountants are concerned with book value.","c":"Real estate appraisers are concerned with price.","d":"Insurance companies are concerned with insurable value."},"correct":"c"},{"num":10,"text":"All the following are elements affecting the value of real estate, EXCEPT:","choices":{"a":"Demand","b":"Utility","c":"Scarcity","d":"Comparability"},"correct":"d"},{"num":11,"text":"An appraiser uses all three approaches to estimate the value of a property. This may result in two to three different estimates. What final process is used to derive a single final best estimate of value?","choices":{"a":"Recapitulation","b":"Reconciliation","c":"Summation","d":"Computation Reicon Publishing, LLC"},"correct":"b"},{"num":12,"text":"An appraisal is all of the following, EXCEPT:","choices":{"a":"An estimate of value","b":"An opinion of value","c":"The same as a BPO","d":"A factual statement of value"},"correct":"c"},{"num":13,"text":"What appraisal term refers to the amount of dollars spent to create an improvement?","choices":{"a":"Cost","b":"Price","c":"Retail value","d":"Probable value"},"correct":"a"},{"num":14,"text":"Which statement is true regarding the provisions of the Uniform Standards of Professional Appraisal Practice (USPAP)?","choices":{"a":"Appraisals prepared by real estate licensees are exempt from compliance with the USPAP","b":"Comparative market analyses are exempt from compliance with the USPAP","c":"USPAP established disciplinary guidelines for USPAP violations","d":"A BPO must comply with USPAP"},"correct":"b"},{"num":15,"text":"The highest and best use as though vacant is the use that will result in the greatest amount of net income that accrues to the:","choices":{"a":"Improvements on a property","b":"Landlord of the property","c":"Tenant of the property","d":"Land itself"},"correct":"d"},{"num":16,"text":"If licensees are not state certified appraisers, they may evaluate real property for the purpose of obtaining a listing. They must however refer to the value determined as:","choices":{"a":"An appraised value","b":"An estimate of value","c":"A listing analysis","d":"A comparative market analysis (CMA)"},"correct":"d"},{"num":17,"text":"The market value of a site is determined by its:","choices":{"a":"Physical characteristics","b":"Highest and best use","c":"Current use","d":"Zoning"},"correct":"b"},{"num":18,"text":"In the real estate market, the area that would not be a demand variable is:","choices":{"a":"Consumer preferences","b":"Productivity","c":"Price","d":"Income Reicon Publishing, LLC"},"correct":"b"},{"num":19,"text":"What term refers to a type of value based on a property\u2019s current use that does not take into consideration the property\u2019s highest and best use?","choices":{"a":"Salvage value","b":"Assessed value","c":"Investment value","d":"Value in use"},"correct":"d"},{"num":20,"text":"Which principle of value states that money spent on improvements to a home may increase its value to a certain point and has no effect on value after a certain point? The principle of:","choices":{"a":"Conformity","b":"Increasing and decreasing returns","c":"External economies and diseconomies","d":"Over-improvement"},"correct":"b"},{"num":21,"text":"What principle of value is demonstrated when an over-improved property decreases in value towards the value of other properties in the area?","choices":{"a":"Conformity","b":"Substitution","c":"Anticipation","d":"External economies Use the information in the table below to answer questions 22-26. Shopping Professional Center Offices Cost of Improvements $500,000 $400,000 Estimated Net $100,000 $80,000 Operating Income Return on 12% 12% Improvements Return on Land 10% 10%"},"correct":"a"},{"num":22,"text":"What is the net operating income of the improvements for the shopping center?","choices":{"a":"$40,000","b":"$48,000","c":"$50,000","d":"$60,000"},"correct":"d"},{"num":23,"text":"What is the net operating income of the improvements for the professional offices?","choices":{"a":"$40,000","b":"$48,000","c":"$50,000","d":"$60,000"},"correct":"b"},{"num":24,"text":"What is the capitalized value of the land for the shopping center?","choices":{"a":"$400,000","b":"$480,000","c":"$500,000","d":"$320,000"},"correct":"a"},{"num":25,"text":"What is the capitalized value of the land for the professional offices?","choices":{"a":"$400,000","b":"$320,000","c":"$500,000","d":"$480,000"},"correct":"b"},{"num":26,"text":"What is the highest and best use of the land as though vacant?","choices":{"a":"Shopping center","b":"Professional offices","c":"Shopping center and professional office","d":"None of these"},"correct":"a"},{"num":27,"text":"The first step in the appraisal process includes all of the following, EXCEPT:","choices":{"a":"Establish the type of value sought","b":"Identify the property rights and interests","c":"Identify the client\u2019s objectives","d":"Collect and analyze the data Reicon Publishing, LLC"},"correct":null}]},"7":{"title":"Three Approaches to Value","questions":[{"num":1,"text":"Which appraisal approach is the best reflection of market value?","choices":{"a":"Assessed value approach","b":"Sales comparison approach","c":"Income capitalization approach","d":"Cost depreciation approach"},"correct":"b"},{"num":2,"text":"In the comparable sales approach, appraising the value of the subject property is:","choices":{"a":"Adjusted for differences between the subject property and the comparable properties","b":"Correlated from recent cost data by the licensee","c":"Inferred from the adjusted sale prices of the comparable properties","d":"Always equal to the most recent selling price of the property"},"correct":"c"},{"num":3,"text":"The sales comparison approach is based upon which of the following appraisal principles?","choices":{"a":"Highest and best use","b":"Anticipation","c":"Conformity","d":"Substitution"},"correct":"d"},{"num":4,"text":"What is the most suitable appraisal method for a vacant lot in a subdivision?","choices":{"a":"Comparative market analysis","b":"Comparable sales approach","c":"Income capitalization approach","d":"Cost depreciation approach"},"correct":"b"},{"num":5,"text":"Which combination of property type and appraisal method is most appropriate in estimating value?","choices":{"a":"Raw land and market approach","b":"Apartment building and cost approach","c":"Single family home and income approach","d":"Hospital and income approach"},"correct":"a"},{"num":6,"text":"If the comparable property is inferior in lot size, compared with the subject property, the price of the:","choices":{"a":"Comparable is adjusted upward","b":"Comparable is adjusted downward","c":"Subject is adjusted upward","d":"Subject is adjusted downward Reicon Publishing, LLC"},"correct":"a"},{"num":8,"text":"An appraiser is appraising a single-family residence. A comparable home recently sold for $340,000. The comparable has a superior location ($22,500), is smaller, ($18,000) and is four years older ($15,000). What is the subject property\u2019s value based solely on the information given?","choices":{"a":"$349,500","b":"$329,500","c":"$320,500","d":"$350,500"},"correct":"d"},{"num":9,"text":"The final adjusted sale prices of three comparables are $287,900, $288,500, $282,750. The appraiser applies weights of 30, 50, and 20% respectively. Calculate the indicated value of the subject property.","choices":{"a":"$286,380","b":"$287,170","c":"$288,100","d":"$287,950"},"correct":"b"},{"num":10,"text":"A property sold two years ago for $320,000. An appraiser estimates that properties in the market area where the property is located have appreciated 5% annually. How much is the property worth today assuming no other factors?","choices":{"a":"$352,800","b":"$352,000","c":"$353,000","d":"$353,800"},"correct":"a"},{"num":11,"text":"A property sold initially for $290,000, and again 24 months later for $325,000. What is the average monthly rate of change?","choices":{"a":"4.49%","b":"5.03%","c":"0.50%","d":"0.45%"},"correct":"c"},{"num":12,"text":"If a rural subdivision loses the benefit of fire protection form a nearby city, which of the following forms of depreciation best describes the loss of value?","choices":{"a":"Physical deterioration","b":"Functional obsolescence","c":"External obsolescence","d":"Market obsolescence"},"correct":"c"},{"num":13,"text":"Under the cost approach, an appraiser has calculated the current replacement cost (new) for a structure that is 15 years old. What is the next factor an appraiser will consider in completing the approach?","choices":{"a":"Land value","b":"Capitalization rate","c":"Net operating income","d":"Accrued depreciation"},"correct":"d"},{"num":14,"text":"Which method estimates all accrued depreciation in a lump sum by estimating the effective age of the structure dividing by its total economic life and multiplying by the replacement cost?","choices":{"a":"Unit-in-place method","b":"Economic age-life method","c":"Quantity survey method","d":"Condition breakdown method"},"correct":"b"},{"num":15,"text":"The cost approach is not normally used to appraise which of the following?","choices":{"a":"Older residential buildings","b":"Public buildings","c":"Special purpose properties","d":"New tract homes"},"correct":"a"},{"num":16,"text":"An appraiser is estimating the reproduction cost of a subject property by using the cost service manual. Which cost estimating method is the appraiser using?","choices":{"a":"Quantity survey method","b":"Unit in place method","c":"Comparative unit method","d":"Condition breakdown method"},"correct":"b"},{"num":17,"text":"Which applies best to external obsolescence?","choices":{"a":"Applicable only to improvements","b":"Applicable only to land","c":"Due to factors within the property","d":"Usually incurable"},"correct":"d"},{"num":18,"text":"An appraiser is appraising a building that has an unusual design and inefficient floor plan. The building suffers from which type of depreciation?","choices":{"a":"Physical deterioration","b":"Market obsolescence","c":"Functional obsolescence","d":"Economic obsolescence"},"correct":"c"},{"num":19,"text":"A house that is over-improved in relation to its value is an example of which of the following types of depreciation?","choices":{"a":"Incurable functional obsolescence","b":"Incurable physical obsolescence","c":"Curable physical obsolescence","d":"Curable functional obsolescence"},"correct":"a"},{"num":20,"text":"What is the amount required to construct a new building of equal utility to the building being appraised called?","choices":{"a":"Reproduction cost","b":"Depreciation value","c":"Replacement cost","d":"Actual value"},"correct":"c"},{"num":21,"text":"What is the cost estimating technique used by architects and contractors more often than by appraisers to estimate the reproduction cost of a building?","choices":{"a":"Age-life method","b":"Quantity survey method","c":"Unit in place method","d":"Unit comparison method"},"correct":"b"},{"num":22,"text":"An appraiser is appraising a house that had an estimated economic life of 60 years when the property was purchased 10 years ago. If the appraiser currently estimates that the house is 1/3 depreciated, what is the remaining economic life?","choices":{"a":"50 years","b":"40 years","c":"30 years","d":"20 years"},"correct":"b"},{"num":23,"text":"If a building has an estimated economic life of 50 years, what is the percentage loss of economic life per year?","choices":{"a":"2%","b":"5%","c":"8%","d":"10%"},"correct":"a"},{"num":24,"text":"A house reproduction cost new is $289,500. The building is estimated to have a 50-year useful life. The house is 15 years old and has an effective age of 10 years. What is the accrued depreciation (rounded), using the age-life method?","choices":{"a":"$86,850","b":"$69,480","c":"$63,690","d":"$57,900 Reicon Publishing, LLC"},"correct":"d"},{"num":25,"text":"A licensee has been asked to determine the current market value of a ten-year-old building with a reproduction cost new of $580,000. When new, the economic life of the structure was estimated to be 50 years. If the site is valued at $100,000, what is the current market value of the property?","choices":{"a":"$544,000","b":"$568,000","c":"$564,000","d":"$580,000"},"correct":"c"},{"num":26,"text":"A rental property suffers a rent loss of $250 per month due to excessive traffic noise. The building to property ratio is 3:4 and a GRM derived from comparable sales is 100. What is the amount of external obsolescence due to this influence?","choices":{"a":"$6,250","b":"$18,750","c":"$17,500","d":"$25,000"},"correct":"b"},{"num":27,"text":"The income approach to value is based upon all of the following, EXCEPT:","choices":{"a":"Present income of the property","b":"Past income of the property","c":"Future income of the property","d":"A market derived rate of return"},"correct":"b"},{"num":28,"text":"If the net operating income remains constant, what will happen to the present value of the property if the capitalization rate decreases? The present value will:","choices":{"a":"Decrease","b":"Increase","c":"Remain the same due to the constant NOI","d":"No effect on value"},"correct":"b"},{"num":29,"text":"A lender would most likely rely on which of the following approaches to value when underwriting a mortgage on an office complex?","choices":{"a":"Investment","b":"Replacement","c":"Sales","d":"Income"},"correct":"d"},{"num":30,"text":"An apartment building in a college town rents rooms to some students below the current market rate. What is the below market rate called?","choices":{"a":"Economic rent","b":"Market rent","c":"Contract rent","d":"Base rent Reicon Publishing, LLC"},"correct":"c"},{"num":31,"text":"Which of the following is not subtracted from the potential gross income to obtain the net operating income?","choices":{"a":"Vacancy and collection losses","b":"Property taxes","c":"Reserve for replacements","d":"Mortgage payments"},"correct":"d"},{"num":32,"text":"An apartment building has 20 units. Ten two- bedrooms are rented for $1,000 per month and ten three-bedrooms are rented for $1,200 per month. The vacancy and collection losses are estimated to be 10%. Total operating expenses averages $9,500 per month (including reserves of $500 per month). If the capitalization rate is 8%, what is the market value of the property?","choices":{"a":"$1,475,000","b":"$1,545,000","c":"$1,675,000","d":"$1,745,000"},"correct":"b"},{"num":33,"text":"An appraiser is appraising an apartment complex and obtaining the information on recent transactions. Using the information given below, what is the overall capitalization rate for the comparable apartment properties? Net Operating Sale Sale Prices Income 1 $139,300 $1,211,300 2 $145,680 $1,494,150 3 $136,800 $1,440,000 4 $143,790 $1,402,825","choices":{"a":"9.50%","b":"9.75%","c":"10.25%","d":"11.50%"},"correct":"c"},{"num":34,"text":"A rental house produces $1,250 per month in gross income. The house cost $162,500. What is the monthly gross rent multiplier?","choices":{"a":"0.0077","b":"10.83","c":"120","d":"130"},"correct":"d"},{"num":35,"text":"A landlord owns a rental house that rents for $1,300 per month. If the GRM for the property is 125, what is the market value of the property?","choices":{"a":"$162,500","b":"$151,200","c":"$140,700","d":"$130,500"},"correct":"a"},{"num":36,"text":"An owner has a small 2,500 square foot warehouse that is rented for $1.50 per square foot per month. The gross income multiplier for this type of property is 10.50. What is the value of the warehouse?","choices":{"a":"$39,375","b":"$190,000","c":"$472,500","d":"$500,000"},"correct":"c"},{"num":37,"text":"The potential gross income of a warehouse is $75,000 per year, and the vacancy allowance is 5%, property taxes are $5,000 per year, maintenance costs are $7,500 per year, reserves for replacement are $3,000 per year, debt service is $32,000 per year, and depreciation is $5,000. If the capitalization rate is 8%, what is the estimated value of the warehouse?","choices":{"a":"$626,667","b":"$586,667","c":"$508,889","d":"$208,889 Reicon Publishing, LLC"},"correct":"c"}]},"8":{"title":"Comparative Market Analysis","questions":[{"num":1,"text":"When computing the square footage of the living area of a house, which of the following applies? The square footage is based on:","choices":{"a":"Length times width times height of the house","b":"The inside room measurements","c":"The measurement of the outside exterior walls excluding the garage space","d":"The measurement of the interior walls"},"correct":"c"},{"num":2,"text":"A broker who estimates the likely selling price of a house may refer to the estimate as any of the following, EXCEPT:","choices":{"a":"Opinion of value","b":"Estimated sales value","c":"Broker price opinion","d":"Appraised value"},"correct":"d"},{"num":3,"text":"Brokers must use caution in the preparation of value estimates since errors can cause financial loss to the customer. Which of the following charges is commonly brought against brokers as a result of overly high or low value estimates?","choices":{"a":"Failure to account","b":"Misrepresentation of value","c":"Conversion","d":"Acting without a license"},"correct":"b"},{"num":4,"text":"When preparing an estimate of value, which is not the best choice for a comparable property?","choices":{"a":"A similar property in the same neighborhood that sold nine months ago","b":"A property in a similar neighborhood that is currently on the market","c":"A nearby property with the same floor plan that sold two years ago","d":"A property on the same street that was listed for sale, but the listing expired six months ago without selling"},"correct":"c"},{"num":5,"text":"Which of the following are considered major factors when adjusting comparables?","choices":{"a":"Transactional properties","b":"Location","c":"Physical characteristics","d":"All of the above"},"correct":"d"},{"num":6,"text":"A broker is preparing a CMA. The subject property is superior in that it has a swimming pool that contributes $10,000 to the value. What is the adjustment?","choices":{"a":"Add $10,000 to the subject","b":"Add $10,000 to the comparable","c":"Subtract $10,000 from the subject","d":"Subtract $10,000 from the comparable"},"correct":"a"},{"num":7,"text":"Which valuation approach is typically used to develop a CMA or BPO on a residential property?","choices":{"a":"Sales comparison","b":"Cost","c":"Highest and best use","d":"Direct capitalization"},"correct":"d"},{"num":8,"text":"Which of the following areas is counted in the gross living area of a home?","choices":{"a":"Foyer entry","b":"Garage","c":"Screened in patio","d":"Below grade floor space"},"correct":"b"},{"num":9,"text":"Which is not a common use for a BPO?","choices":{"a":"Valuation for removal of private mortgage insurance (PMI)","b":"Pre-foreclosure analysis for a lender","c":"Valuation for renewal of a home equity line of credit (HELOC)","d":"Valuation of a commercial property"},"correct":"b"},{"num":10,"text":"A home measures 60 by 75 feet and includes a 20 by 30 foot garage. What is the home\u2019s gross living area?","choices":{"a":"4,500 square feet","b":"3,900 square feet","c":"1,800 square feet","d":"600 square feet Reicon Publishing, LLC"},"correct":"b"}]},"9":{"title":"Business Valuation","questions":[{"num":1,"text":"All of the following are typical reasons for a business appraisal, EXCEPT:","choices":{"a":"The sale and purchase of a business","b":"A divorce or estate settlement","c":"The merger of two or more firms","d":"A change in the presidency of a corporation"},"correct":"d"},{"num":2,"text":"All of the following describe the liquidation value approach, EXCEPT:","choices":{"a":"Unique to business valuation","b":"Usually used to estimate the market value of a profitable business","c":"Often used to estimate the value of an unprofitable business","d":"An estimate of the net proceeds that could be expected from selling all the assets of a business and then satisfying the liabilities of that business from the sales proceeds"},"correct":"b"},{"num":3,"text":"Which statement is correct regarding business appraisal?","choices":{"a":"The going concern value of a business is a collection of assets and liabilities.","b":"Real estate brokers are not permitted to perform business appraisals.","c":"Business appraisals involve the analysis of financial statements and valuation of personal property and intangible property rights.","d":"Business appraisals always estimate value as of a current date."},"correct":"c"},{"num":4,"text":"Which statement is incorrect with respect to the financial analysis of a business?","choices":{"a":"Assets are reported at market rather than at cost.","b":"Long-term liabilities are debts with maturity dates of longer than one year.","c":"Budgets are used to plan and control the activities of a business enterprise.","d":"Current liabilities are debts with maturity dates of less than one year."},"correct":"a"},{"num":5,"text":"What is the basic accounting equation?","choices":{"a":"Assets plus owner\u2019s equity equals liabilities","b":"Assets minus liabilities equals accounts receivable","c":"Assets plus liabilities equals owner\u2019s equity","d":"Assets equals liabilities plus owner\u2019s equity"},"correct":"d"},{"num":6,"text":"Which formula is a measure of a company\u2019s ability to meet short-term obligations?","choices":{"a":"Profitability ratio","b":"Inventory turnover ratio","c":"Quick ratio","d":"Debt to worth ratio"},"correct":"c"},{"num":7,"text":"When using the income approach to value a business, an appraiser would be most interested in which financial statement?","choices":{"a":"Balance sheet","b":"Pro forma income statement","c":"Adjusted income statement","d":"Adjusted balance sheet"},"correct":"b"},{"num":8,"text":"Which is the financial statement that shows the business\u2019s financial position at a stated moment in time?","choices":{"a":"Income statement","b":"Profit and loss statement","c":"Liability statement","d":"Balance sheet"},"correct":"d"},{"num":9,"text":"What is the most likely use of a business appraisal that is prepared in September with a valuation date of February of the same year?","choices":{"a":"Estate taxes","b":"Divorce","c":"Liquidation of the business","d":"Purchase of the business"},"correct":"a"},{"num":10,"text":"What is the most conservative accounting method for inventory valuation?","choices":{"a":"FIFO (first in, first out)","b":"LIFO (last in, first out)","c":"Average","d":"FISH (first in, still here)"},"correct":"b"},{"num":11,"text":"All of the following assets are examples of intangible assets of a business, EXCEPT:","choices":{"a":"Franchises and leasehold interests","b":"Licenses of the employees","c":"Business name and employee\u2019s reputation","d":"Furniture and leaseholds of the business"},"correct":"d"},{"num":12,"text":"Which is the best approach to appraise a business?","choices":{"a":"Comparable sale approach","b":"Cost depreciation approach","c":"Income capitalization approach","d":"Liquidation value approach Reicon Publishing, LLC"},"correct":"c"},{"num":13,"text":"What does the adjusted balance sheet include?","choices":{"a":"Goodwill","b":"Tangible assets","c":"Goodwill and intangible assets","d":"Intangible assets"},"correct":"b"},{"num":14,"text":"Which financial statement restates the owner\u2019s equity in terms of tangible assets at market value?","choices":{"a":"Economic balance sheet","b":"Actual balance sheet","c":"Adjusted balance sheet","d":"Audited balance sheet"},"correct":"a"},{"num":15,"text":"All of the following are separable intangible assets that may provide tax deductions for depreciation, EXCEPT:","choices":{"a":"Franchises","b":"Licenses","c":"Trademarks","d":"Goodwill Reicon Publishing, LLC"},"correct":"d"},{"num":16,"text":"A review of a business\u2019s balance sheet shows: cash, $98,000; accounts receivable, $205,000; inventories, $145,000; accounts payable, $88,000; and owners\u2019 capital, $360,000. What is the current ratio?","choices":{"a":"1.24","b":"1.65","c":"3.44","d":"5.09"},"correct":"d"},{"num":17,"text":"Using the information in the previous question, what is the quick ratio?","choices":{"a":"3.44","b":"1.65","c":"1.24","d":"1.00"},"correct":"a"},{"num":18,"text":"A business has sales of $600,000 and a net operating income of $100,000. Comparable businesses are valued at two times its sales and ten times its net income. What is the value range of the business?","choices":{"a":"$200,000 to $600,000","b":"$200,000 to $1,200,000","c":"$1,000,000 to $1,200,000","d":"$1,200,000 to $1,500,000"},"correct":"c"}]},"10":{"title":"Brokerage Relationships and Disclosure Statements","questions":[{"num":1,"text":"A seller or buyer hires a real estate licensee to represent them in a real estate transaction with fiduciary duties. What is their relationship?","choices":{"a":"Arm\u2019s-length - principal","b":"Agent - principal","c":"Agent - customer","d":"Transaction broker - customer"},"correct":"b"},{"num":2,"text":"What are laws that are written by a legislature and expressed in a formal document called?","choices":{"a":"Common laws","b":"Statutory laws","c":"FREC rules","d":"Ethics"},"correct":"b"},{"num":3,"text":"When a Florida licensee lists a property for a seller with fiduciary duties, what do they become?","choices":{"a":"Single agent","b":"Transaction broker","c":"No-brokerage relationship","d":"Universal agent"},"correct":"a"},{"num":4,"text":"All the following are considered residential transactions under Florida law, EXCEPT:","choices":{"a":"A hardware store with a 2nd floor apartment","b":"A duplex","c":"A condo in a 100-unit complex","d":"A 12-acre farm"},"correct":"d"},{"num":5,"text":"When must the brokerage relationship notice forms be given to sellers and buyers?","choices":{"a":"At the closing","b":"At an open house","c":"Before showing property","d":"Immediately after showing property"},"correct":"c"},{"num":6,"text":"A written brokerage relationship disclosure should be given to a seller or buyer in all of the following circumstances, EXCEPT:","choices":{"a":"When no brokerage relationship exists (non- representation)","b":"With single agency representation","c":"When transitioning from single agency representation to transaction broker","d":"When the licensee is acting as a transaction broker"},"correct":"d"},{"num":7,"text":"A licensee enters into an agreement to represent both the seller and the buyer in the same transaction in a limited confidentiality arrangement. What is this?","choices":{"a":"Illegal \u2013 the licensee cannot represent both parties in the same transaction","b":"A transaction brokerage relationship","c":"A dual agency relationship","d":"A single agency relationship"},"correct":"b"},{"num":8,"text":"Which of the following duties does not apply to all forms of representation as defined by the Florida statutes?","choices":{"a":"Dealing honestly and fairly","b":"Disclosing all of the material facts affecting value that are not readily observable","c":"Accounting for all of the funds entrusted to the licensee","d":"Providing full disclosure of any fact, report, or rumor that might influence the customer\u2019s decision"},"correct":"d"},{"num":9,"text":"While it is recommended that all brokerage relationship disclosure forms be signed, the transaction cannot continue if which of the following is not signed?","choices":{"a":"Consent to transition to single agency","b":"Consent to transition to transaction broker","c":"Consent to transition to designated sales associate","d":"Consent to transition to dual agency"},"correct":"b"},{"num":10,"text":"In which situation could a broker legally assign one agent to represent a seller and another to represent a buyer in a single agency relationship within the same brokerage firm?","choices":{"a":"With the written consent of all of the parties in the purchase/sale of a condominium unit","b":"With disclosure to all of the parties in a nonresidential transaction","c":"When the agents are registered to operate out of different branch offices","d":"Never, this is an illegal dual agency Reicon Publishing, LLC"},"correct":"b"},{"num":11,"text":"When a licensee enters into a listing agreement and refers to the seller as their customer, what are they are representing the seller as?","choices":{"a":"Single agent","b":"General agent","c":"Special agent","d":"Transaction broker Reicon Publishing, LLC"},"correct":"d"},{"num":12,"text":"All of the following are associated with a designated sales associate relationship, EXCEPT:","choices":{"a":"Both the seller and buyer must have assets of one million dollars.","b":"The broker represents both the seller and buyer in a transaction brokerage relationship.","c":"This is a nonresidential transaction.","d":"The broker assigns one licensee to represent the seller and another licensee to represent the buyer, each as a single agent."},"correct":"b"}]},"11":{"title":"Real Estate Contracts","questions":[{"num":1,"text":"In which type of listing agreement is the term \u201cprocuring cause\u201d critical to the payment of a brokerage commission?","choices":{"a":"Exclusive-agency","b":"Open","c":"Exclusive right-to-sell","d":"All of the above"},"correct":"b"},{"num":2,"text":"If a buyer fails to perform in a contract for sale and purchase, there is often a clause that provides that any earnest money deposit can be regarded as:","choices":{"a":"Liquidated damages to the buyer","b":"Unliquidated damages to the buyer","c":"Liquidated damages to the seller","d":"Unliquidated damages to the seller"},"correct":"c"},{"num":3,"text":"What is an option contract an example of?","choices":{"a":"A bilateral contract","b":"An executed contract","c":"A contingent contract","d":"A unilateral contract"},"correct":"d"},{"num":4,"text":"All of the following are required for a valid real estate contract, EXCEPT:","choices":{"a":"Consideration","b":"Offer and acceptance","c":"Legal purpose","d":"Recording"},"correct":"d"},{"num":5,"text":"As a real estate licensee, you may prepare any of the following contracts, EXCEPT:","choices":{"a":"Buyer brokerage or listing agreements","b":"Option contracts","c":"Contract for sale and purchase","d":"Lease agreements"},"correct":"d"},{"num":6,"text":"A broker emailed a signed purchase offer to the seller of a property. Instead of signing the purchase offer contract, the owner sent an email back to the broker saying that he accepted the offer. There is:","choices":{"a":"A valid contract between the buyer and seller","b":"An offer but no acceptance","c":"A counteroffer from the seller","d":"No contract because the seller did not return the original contract Reicon Publishing, LLC"},"correct":"a"},{"num":7,"text":"A landlord and a tenant enter into a lease-option agreement. Which statement is incorrect?","choices":{"a":"The landlord is obligated to perform under the terms of the contract.","b":"The tenant has the right to purchase within the specified timeframe.","c":"The contract must be in writing to be enforceable.","d":"The tenant, upon paying a non-refundable fee, has an obligation to purchase."},"correct":"d"},{"num":8,"text":"Which type of listing is used to sell property and obtain a specified amount for the owner-principal?","choices":{"a":"Value listing","b":"Net listing","c":"Exclusive right-to-sell listing","d":"Open listing"},"correct":"b"},{"num":9,"text":"In a real estate contract, what does the phrase \u201ctime is of the essence\u201d mean?","choices":{"a":"The seller wants to close quickly.","b":"The broker wants his commission quickly.","c":"The buyer wants to take possession quickly.","d":"Actions are required by dates identified in the agreement."},"correct":"d"},{"num":10,"text":"A seller explained to his listing broker that the roof of their home, which was built in 1988, leaks during heavy rain, although there is no visible evidence of water ingress. When speaking to prospective buyers, the listing agent:","choices":{"a":"Does not need to mention the roof problem","b":"Can rely upon the buyer's property inspection to reveal the roof issue","c":"Is legally bound to disclose the water leakage","d":"Must provide a lead-based paint disclosure"},"correct":"c"},{"num":11,"text":"A remedy for breach of contract that asks the courts to force the other party to complete the contract as agreed is called:","choices":{"a":"Liquidated damages","b":"Rescission on breach of contract","c":"Compensatory damages","d":"Specific performance"},"correct":"d"},{"num":12,"text":"The best way for a real estate broker to terminate a listing contract is by:","choices":{"a":"Lapse of time","b":"Assigning it to another broker","c":"Cancelling it","d":"Performance"},"correct":"d"},{"num":13,"text":"John meets Steven at a football game and explains that he wants to sell his house. Steven agrees to buy John\u2019s house for $275,000 with a closing in 45 days. They shake hands on the deal. What type of contract do John and Steven have?","choices":{"a":"An executed contract","b":"A conditional contract","c":"A parol contract","d":"An option contract"},"correct":"c"},{"num":14,"text":"Which is an example of a unilateral contract?","choices":{"a":"Homes for sale advertising agreement","b":"A verbal agreement between two parties","c":"An open listing","d":"An exclusive-agency listing agreement"},"correct":"c"},{"num":15,"text":"What changed as a result of the Florida Supreme Court case Johnson vs. Davis?","choices":{"a":"Sellers must provide an ad valorem tax disclosure to buyers.","b":"Sellers must provide a lead-based paint disclosure for properties built prior to 1978.","c":"Sellers have a duty to inform buyers of problems that might materially affect the value.","d":"Sellers must provide buyers with a copy of any HOA restrictive covenants."},"correct":"c"},{"num":16,"text":"What changed as a result of the Florida Supreme Court case Rayner vs. Wise Realty?","choices":{"a":"Licensees must disclose the nature of the brokerage relationship.","b":"Licensees have a duty to buyers to disclose material defects affecting the value.","c":"Licensees may not disclose if the previous occupant was infected with HIV or AIDS.","d":"Licenses have a duty to disclose facts associated with stigmatized property. Reicon Publishing, LLC"},"correct":"b"}]},"12":{"title":"Financing Real Estate","questions":[{"num":1,"text":"In a lien theory state, who owns the property on the day of closing?","choices":{"a":"The mortgagee retains title of the property until the lien is paid off.","b":"A 3rd party trustee retains title of the property until the lien is paid off.","c":"The mortgagor is granted title and possession of the property on the day of closing.","d":"The mortgagor retains title and the mortgagee gets possession of the property on the day of closing."},"correct":"c"},{"num":2,"text":"What is a promissory note?","choices":{"a":"A contractual agreement in which an owner pledges their real property as security for a debt","b":"Written evidence of a debt, including the interest rate, repayment schedule, and other terms for the borrower\u2019s repayment","c":"A lien on real property given to a mortgagee to secure a loan","d":"All of the above"},"correct":"b"},{"num":3,"text":"Which mortgage clause requires the lender to acknowledge borrower performance throughout the loan?","choices":{"a":"Defeasance","b":"Escalator","c":"Alienation","d":"Exculpatory"},"correct":"a"},{"num":4,"text":"Which mortgage clause allows a lender to seek legal action that will allow the appointment of a management company to collect all future income and maintain a property during a foreclosure process?","choices":{"a":"Cognovit","b":"Escalator","c":"Receivership","d":"Exculpatory"},"correct":"c"},{"num":5,"text":"What mortgage clause would an owner of vacant land use to allow their first mortgage to become a second mortgage, enabling the developer to obtain funds for construction?","choices":{"a":"Release","b":"Subordination","c":"Prepayment","d":"Acceleration"},"correct":"b"},{"num":6,"text":"Which mortgage clause is most beneficial to the lender?","choices":{"a":"Defeasance","b":"Exculpatory","c":"Receivership","d":"Acceleration"},"correct":"d"},{"num":7,"text":"What are the components of an ARM that equate to the interest rate?","choices":{"a":"Index (Fixed) + Margin (Fixed) = Interest Rate","b":"Index (Fixed) + Margin (Fluctuates) = Interest Rate","c":"Index (Fluctuates) + Margin (Fixed) = Interest Rate","d":"Index (Fluctuates) + Margin (Fluctuates) = Interest Rate"},"correct":"c"},{"num":8,"text":"What is the primary difference between an FHA and VA Loan?","choices":{"a":"FHA loans are guaranteed and have no maximum loan amount.","b":"VA loans are insured and have maximum loan amounts.","c":"FHA loans are insured, and VA loans are guaranteed.","d":"Both loans are insured and guaranteed."},"correct":"c"},{"num":9,"text":"All the following features are offered in an FHA loan EXCEPT:","choices":{"a":"Maximum loan amount based on geographic location","b":"Discount points can be paid by either the buyer or seller","c":"Contains a prepayment penalty if the loan is paid within five years","d":"Interest rate is negotiable between the borrower and lender"},"correct":"c"},{"num":10,"text":"When a loan is assumed with novation, who is ultimately held responsible in the event of a default?","choices":{"a":"The seller","b":"The buyer","c":"First the seller, then the buyer","d":"First the buyer, then the seller"},"correct":"b"},{"num":11,"text":"When a loan is assumed subject to the mortgage, who is ultimately held responsible in the event of a default?","choices":{"a":"The seller","b":"The buyer","c":"First the seller, then the buyer","d":"First the buyer, then the seller Reicon Publishing, LLC"},"correct":"a"},{"num":12,"text":"What is the difference between a partially amortized loan and a fully amortized loan?","choices":{"a":"Both partially and fully amortized loans contain a balloon payment at the end.","b":"Both partially and fully amortized loans have zero balances at the end.","c":"A partially amortized loan has a zero balance at the end, while a fully amortized loan contains a balloon payment at the end.","d":"A partially amortized loan contains a balloon payment at the end, while a fully amortized loan has a zero balance at the end."},"correct":"d"},{"num":13,"text":"Which financing technique is a form of seller financing that allows a buyer to obtain legal title after satisfaction of an installment sales contract?","choices":{"a":"Contract for deed","b":"Sale and leaseback","c":"Home equity loan","d":"Package mortgage Reicon Publishing, LLC"},"correct":"a"},{"num":14,"text":"What is the loan discount amount paid by the buyer?","choices":{"a":"$4,800","b":"$6,000","c":"$10,800","d":"$13,500"},"correct":"a"},{"num":15,"text":"What is the estimated effective rate of interest on the loan?","choices":{"a":"4.25%","b":"4.75%","c":"6.25%","d":"6.5%"},"correct":"b"}]},"13":{"title":"Closing Real Estate Transactions","questions":[{"num":1,"text":"RESPA requires which of the following conditions to be true for kickbacks to be permissible?","choices":{"a":"An actual service is performed","b":"All parties have been advised","c":"All appropriate licenses are in place","d":"All of the above"},"correct":"d"},{"num":2,"text":"How is title insurance typically listed on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Page 2","b":"Debit buyer, Page 2","c":"Debit buyer, Page 3","d":"Debit buyer, Credit seller, Page 3"},"correct":"b"},{"num":3,"text":"How is the sale price listed on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Credit buyer, Page 3","d":"Credit seller, Debit buyer, Page 3"},"correct":"d"},{"num":4,"text":"Rent proration is typically what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Single entry: Credit buyer, Page 2","b":"Single entry: Credit seller, Page 2","c":"Double entry: Debit seller, Credit buyer, Page","d":"Double entry: Credit seller, Debit buyer, Page"},"correct":"c"},{"num":5,"text":"A buyer\u2019s new mortgage is what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Page 3","d":"Credit buyer, Page 3"},"correct":"d"},{"num":6,"text":"An assumed loan is what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Credit buyer Page 3","d":"Credit seller, Debit buyer, Page 3 Reicon Publishing, LLC"},"correct":"c"},{"num":7,"text":"What type of entry on the Closing Disclosure would be made for real estate taxes, and on which page would it be entered if the transaction occurs before November 1st of any given year?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Credit buyer, Page 3","d":"Credit seller, Debit buyer, Page 3"},"correct":"c"},{"num":8,"text":"What type of entry is entered on the Closing Disclosure for real estate taxes and on which page is the entry, if the transaction occurs on or after November 1st of any given year and the taxes have been paid by the seller?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Credit buyer, Page 3","d":"Credit seller, Debit buyer, Page 3"},"correct":"d"},{"num":9,"text":"Association fees paid in advance is what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Credit buyer, Page 2","b":"Credit seller, Debit buyer, Page 2","c":"Debit seller, Credit buyer, Page 3","d":"Credit seller, Debit buyer, Page 3"},"correct":"d"},{"num":10,"text":"How many transfer taxes does the buyer typically pay on a new loan, and what type of tax is paid?","choices":{"a":"One tax; Intangible tax","b":"Two taxes; intangible tax and tax on the mortgage note","c":"Two taxes; tax on the mortgage note and stamp tax on the deed","d":"Three taxes; stamp tax on the deed, tax on the mortgage note, and intangible tax"},"correct":"b"},{"num":11,"text":"State documentary stamp tax on the deed is typically what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Page 2","b":"Debit buyer, Page 2","c":"Debit seller, Page 3","d":"Debit buyer, Page 3"},"correct":"d"},{"num":12,"text":"What type of entry would typically be recorded on the Closing Disclosure for intangible taxes and on which page would it be entered?","choices":{"a":"Debit seller, Page 2","b":"Debit buyer, Page 2","c":"Debit seller, Page 3","d":"Debit buyer, Page 3"},"correct":"d"},{"num":13,"text":"Stamp tax on the promissory (mortgage) note is typically what type of entry on the Closing Disclosure and on which page is it entered?","choices":{"a":"Debit seller, Page 2","b":"Debit buyer, Page 2","c":"Debit seller, Page 3","d":"Debit buyer, Page 3"},"correct":"c"},{"num":14,"text":"The day of closing is April 20. The total ad valorem tax is $4,500. Using the 365-day method, how will the property tax show on the Closing Disclosure?","choices":{"a":"$1,356 Debit buyer, Credit seller","b":"$1,356 Debit seller, Credit buyer","c":"$3,144 Debit buyer, Credit seller","d":"$3,144 Debit seller, Credit buyer"},"correct":"c"},{"num":15,"text":"The seller receives $1,200 rent on the first day of every month. If the closing is on August 12, with the day of closing belonging to the seller, how will the rent show on the Closing Disclosure?","choices":{"a":"$464.52 Debit buyer, Credit seller","b":"$464.52 Debit seller, Credit buyer","c":"$734.48 Debit buyer, Credit seller","d":"$734.48 Debit seller, Credit buyer"},"correct":"b"},{"num":16,"text":"The buyer is assuming the seller\u2019s mortgage with monthly payments of $1,800 (principal and interest), paid in arrears. Closing is June 6, with the day of closing belonging to the seller. Using the 365-day method, how would the June assumed mortgage payment appear on the Closing Disclosure?","choices":{"a":"$360 Debit seller, Credit buyer","b":"$1,440 Debit buyer, Credit seller","c":"$1,800 Debit buyer, Credit seller","d":"$1,800 Debit seller, Credit buyer"},"correct":"b"},{"num":17,"text":"A buyer assumes the seller\u2019s $95,650 mortgage. How much will the buyer pay at closing for the tax on the note?","choices":{"a":"$191.30","b":"$334.78","c":"$334.95","d":"$669.90 Use the following information to answer the remaining questions. The seller in a real estate transaction lists a property (not in Dade County) for $380,000. The seller accepts the buyer\u2019s offer of $360,000. The buyer provides a 20% earnest money deposit and finances the balance of the sale with a new conventional loan."},"correct":"a"},{"num":18,"text":"How much are the government transfer taxes that are paid by the seller?","choices":{"a":"$1,016","b":"$2,160","c":"$2,520","d":"$2,660"},"correct":"c"},{"num":19,"text":"How much are the government transfer taxes for the buyer?","choices":{"a":"$576","b":"$1,008","c":"$1,584","d":"$2,520 Reicon Publishing, LLC"},"correct":"c"}]},"14":{"title":"Federal Income Tax Laws","questions":[{"num":1,"text":"Homeowners can deduct mortgage interest on a principal or secondary residence up to a maximum of:","choices":{"a":"$1,000,000","b":"$750,000","c":"$250,000","d":"$500,000"},"correct":"b"},{"num":2,"text":"For homeowners to be eligible to exclude gains on the sale of a principal residence, they must live in the home for at least how long?","choices":{"a":"Two years","b":"Five years","c":"Three out of the last seven years","d":"Two out of the last five years"},"correct":"d"},{"num":3,"text":"Current tax laws separate income into which of the following three categories?","choices":{"a":"Passive, commissions, portfolio","b":"Active, portfolio, passive","c":"Active, revenue, portfolio","d":"Portfolio, active, salary"},"correct":"b"},{"num":4,"text":"An investor involved in a 1031 tax exchange, provided cash to the other party to make an even value trade: What is this called?","choices":{"a":"Binder deposit","b":"Kickback","c":"Boot","d":"Investment contribution"},"correct":"c"},{"num":5,"text":"The Taxpayer Relief Act of 1997 allows qualified single homeowners to sell their principal residence and exclude gains up to a maximum of how much?","choices":{"a":"$500,000","b":"$250,000","c":"$750,000","d":"$100,000"},"correct":"b"},{"num":6,"text":"Upon selling a duplex, the seller extends owner financing to the buyer and collects monthly payments from the buyer. The capital gain tax is due:","choices":{"a":"From the closing proceeds","b":"Within 30 days of the closing","c":"Each year when they file their income taxes","d":"Each month as the payments are received"},"correct":"c"},{"num":7,"text":"The adjusted basis is made up of the following expenditures:","choices":{"a":"Purchase price, rental income, amount realized","b":"Closing costs, improvements, real estate taxes","c":"Purchase price, closing costs, improvements","d":"Purchase price, rental expenses, improvements"},"correct":"c"},{"num":8,"text":"The best definition of before-tax cash flow is:","choices":{"a":"Cash to the investor after debt service is deducted","b":"Total cash generated by the investor","c":"The cash generated by the property excluding variable expenses","d":"Cash generated by the property"},"correct":"d"},{"num":9,"text":"A 50-unit apartment building sold recently for $5,000,000. Under current tax laws, what is the annual depreciation the investor may deduct?","choices":{"a":"$128,205","b":"$200,000","c":"$181,818","d":"$166,667"},"correct":"c"},{"num":10,"text":"A warehouse recently sold for $2,500,000. After owning the warehouse for 10 years, the total accumulated depreciation that was deducted from income taxes was:","choices":{"a":"$90,909","b":"$64,103","c":"$909,090","d":"$641,030"},"correct":"d"},{"num":11,"text":"A new condominium owner in a 100-unit building, with plans to reside in the unit, paid $300,000 and financed $280,000 over 30 years. When they file income taxes each year, how much will they be able to depreciate?","choices":{"a":"$7,692","b":"$10,909","c":"$9,333","d":"$0 Reicon Publishing, LLC"},"correct":"d"},{"num":12,"text":"A homeowner rented their vacation townhouse for 150 days during the previous year and stayed in it for personal purposes for a total of 27 days. In this situation the owner:","choices":{"a":"Cannot deduct expenses as an investment property for the current tax year","b":"Can deduct expenses as an investment property for the time the townhouse was rented out","c":"Are never permitted to deduct depreciation for a residential property","d":"Can deduct depreciation for the property for the current tax year"},"correct":"a"},{"num":13,"text":"Which conditions would be associated with a good tax shelter?","choices":{"a":"Property appreciation positive taxable income, positive cash throw off","b":"Property appreciation, negative cash throw off, negative taxable income","c":"Property appreciation, negative taxable income, positive cash throw off","d":"None of the above"},"correct":"c"},{"num":14,"text":"What is the basic formula for computing a capital gain?","choices":{"a":"Amount realized - adjusted basis","b":"Amount realized - expenses of the sale","c":"Amount realized - repair expenses to prepare the property for sale","d":"Amount realized - commission"},"correct":"a"},{"num":15,"text":"An investor buys an office complex with an estimated net operating income of $100,000. Annual loan payments are $40,000, including $36,000 interest. Depreciation for income tax purposes is $30,000 for the year purchased and reserves for replacements are $10,000. What is the taxable income?","choices":{"a":"$34,000","b":"$44,000","c":"$70,000","d":"$80,000 Reicon Publishing, LLC"},"correct":"b"},{"num":16,"text":"What is the adjusted basis?","choices":{"a":"$229,000","b":"$235,000","c":"$239,000","d":"$261,000"},"correct":"c"},{"num":17,"text":"What is the amount realized?","choices":{"a":"$221,000","b":"$229,000","c":"$270,000","d":"$285,000"},"correct":"c"},{"num":18,"text":"What is the realized gain?","choices":{"a":"$31,000","b":"$36,000","c":"$45,000","d":"$50,000"},"correct":"a"}]},"15":{"title":"Investment Real Estate","questions":[{"num":1,"text":"Leverage is considered to be which of the following processes?","choices":{"a":"Using depreciation to shelter income from taxes","b":"Leasing in order to increase working capital","c":"Owing everything free and clear","d":"Controlling a large asset with a small amount of cash"},"correct":"d"},{"num":2,"text":"In which type of lease does the lessee pay a fixed rent and the lessor pays all real estate taxes, insurance, and maintenance costs?","choices":{"a":"Gross","b":"Ground","c":"Index","d":"Percentage"},"correct":"a"},{"num":3,"text":"What does a net lease afford the lessee?","choices":{"a":"Deduction for real estate taxes","b":"Right to depreciate the building","c":"Right to sell the property","d":"Deduction on interest paid on the mortgage"},"correct":"a"},{"num":4,"text":"Under a lease for a commercial property, a tenant agrees to pay $4,000 per month and 4% of the gross monthly sales. What is this type of lease called?","choices":{"a":"Net lease","b":"Ground lease","c":"Percentage lease","d":"Escalator lease"},"correct":"c"},{"num":5,"text":"Lenders measure their risk by using which of the following?","choices":{"a":"Operating expense ratio","b":"Cash break-even ratio","c":"Margin of safety","d":"Debt service coverage ratio"},"correct":"b"},{"num":6,"text":"Which is not associated with a sound tax-sheltered investment?","choices":{"a":"Positive taxable income","b":"Tax deductions exceed taxable income","c":"Appreciation in property value","d":"Positive cash throw off"},"correct":"c"},{"num":7,"text":"How is the equity dividend rate determined?","choices":{"a":"Divide the owner\u2019s equity the before tax cash flow","b":"Subtract the annual debt service from the NOI","c":"Divide the NOI by the annual debt service","d":"Divide the before tax cash flow by the owner\u2019s equity"},"correct":"b"},{"num":8,"text":"Investors typically anticipate all of the following benefits from real estate investments, EXCEPT:","choices":{"a":"Appreciation","b":"Liquidity","c":"Tax benefits","d":"Return on investment"},"correct":"b"},{"num":9,"text":"Which applies best to dynamic risk?","choices":{"a":"Normally shifted to the insurer","b":"Associated with fire, theft, and storms","c":"Associated with general business conditions","d":"Of little consequence to real estate investors"},"correct":"d"},{"num":10,"text":"Which type of leverage exists if an investor originated a mortgage loan at an interest rate of 10%, and the equity return on investment was 8%?","choices":{"a":"Negative","b":"Positive","c":"Equity","d":"Depreciated"},"correct":"c"},{"num":11,"text":"What is the impact if a lender permits a lower down payment when the investor buys an income producing property, and the interest rate and loan term remain unchanged?","choices":{"a":"Annual debt service will decrease","b":"Cash throw off will increase","c":"After tax cash flow will increase","d":"Before tax cash flow will decrease"},"correct":"c"},{"num":12,"text":"Which type of risk can the investor reduce by buying insurance?","choices":{"a":"Inflation","b":"Static","c":"Dynamic","d":"Capital"},"correct":"b"},{"num":13,"text":"An investor seeking positive leverage performs a sensitivity analysis on various loan provisions using the equity dividend rate (EDR). How is the EDR computed?","choices":{"a":"Divide the interest rate by the product of the principal and time","b":"Divide the net operating income (NOI) by the debt service","c":"Subtract the annual debt service from NOI","d":"Divide the before-tax cash flow by the amount of equity Reicon Publishing, LLC"},"correct":"d"},{"num":14,"text":"A lender wants to know how much of the net operating income (NOI) is available to cover the debt service. How is this determined?","choices":{"a":"Divide the loan amount by the purchase price","b":"Divide the NOI by the purchase price","c":"Divide the NOI by the debt service","d":"Subtract the debt service from the NOI"},"correct":"c"},{"num":15,"text":"What is positive leverage?","choices":{"a":"The increase in financial profits that result from borrowing","b":"The decrease in financial profits that result from borrowing","c":"Converting future benefits to a present value","d":"The ratio of income to the original investment"},"correct":"a"},{"num":16,"text":"What is the internal rate of return?","choices":{"a":"The ratio of income to the original investment","b":"The increase in financial profits that results from borrowing","c":"The decrease in financial profits that results from borrowing","d":"The rate of return that discounts future benefits to a present worth exactly equal to the initial investment"},"correct":"d"},{"num":17,"text":"Which clause in a lease helps the owner to limit the exposure to rapid increase in operating costs?","choices":{"a":"Expense cap","b":"Expense stop","c":"Escalator","d":"Index Use the information below to answer questions 18-24. An investor is considering the acquisition of a 30-unit rental apartment property. The projected current year\u2019s net operating income (NOI) is $130,000. The investor is considering acquiring this property based on an 8% capitalization rate."},"correct":"b"},{"num":18,"text":"If the seller accepts the offer, what is the purchase price?","choices":{"a":"$1,550,000","b":"$1,625,000","c":"$1,920,000","d":"$2,125,000"},"correct":"b"},{"num":19,"text":"If the investor is considering financing the acquisition of the property and the lender will provide a 75% loan to value ratio loan, what will the borrowed loan amount be?","choices":{"a":"$1,162,500","b":"$1,440,000","c":"$1,218,750","d":"$1,500,000 Reicon Publishing, LLC"},"correct":"c"},{"num":20,"text":"If the lender offers to provide the mortgage loan at an interest rate of 8.5% amortized over 30 years, what is the annual debt service if the annual mortgage constant is 0.07585?","choices":{"a":"$110,495","b":"$102,130","c":"$98,750","d":"$92,442"},"correct":"d"},{"num":21,"text":"What is the debt service coverage ratio?","choices":{"a":"1.14","b":"1.32","c":"1.41","d":"1.45"},"correct":"c"},{"num":22,"text":"What is the amount of the before-tax cash flow?","choices":{"a":"$37,558","b":"$31,250","c":"$26,638","d":"$20,580"},"correct":"a"},{"num":23,"text":"What is the equity dividend rate?","choices":{"a":"9.5%","b":"9.2%","c":"8.5%","d":"7.7%"},"correct":"b"},{"num":24,"text":"Based on the investment analysis, what is the investor\u2019s leverage?","choices":{"a":"Positive","b":"Negative","c":"Neutral","d":"Not enough information to determine"},"correct":"a"},{"num":25,"text":"A tenant leases a 3,000 square foot space in a shopping center. The lease requires a base rent of $5,000 per month plus 5% of gross sales over the predetermined threshold. Above what annual sales level would the business have to pay additional rent over the base rent?","choices":{"a":"$100,000","b":"$150,000","c":"$1,100,000","d":"$1,200,000"},"correct":"d"},{"num":26,"text":"The net operating income is $110,000. The before- tax cash flow is $60,000. The investor requires a 12% equity dividend rate. How much would the investor be willing to pay as a cash down payment?","choices":{"a":"$916,666","b":"$800,000","c":"$500,000","d":"$416,666"},"correct":"c"},{"num":27,"text":"A tenant rents office space on an index lease for $24,000 per year. When the lease was signed, the consumer price index was at 100. If the consumer price index rises to 105, what will be the tenant\u2019s new rent per year?","choices":{"a":"$24,200","b":"$24,900","c":"$25,000","d":"$25,200"},"correct":"d"},{"num":28,"text":"The potential gross income is $240,000 per year, operating expenses are $100,000, reserves for replacement are $3,000, and annual debt service is $75,000. What is the cash break-even ratio?","choices":{"a":"41.7%","b":"71.7%","c":"72.9%","d":"74.2% Reicon Publishing, LLC"},"correct":"b"}]},"16":{"title":"Planning and Zoning","questions":[{"num":1,"text":"Which study, utilized in the formation of the comprehensive plan, examines the physical nature of the land?","choices":{"a":"Physiographic study","b":"Population study","c":"Thoroughfare study","d":"Existing land use study"},"correct":"a"},{"num":2,"text":"A large development that spans more than one county is regulated by the:","choices":{"a":"Affected counties and their planning commissions","b":"Professional planners from each county","c":"Department of Community Affairs (DCA)","d":"Development of Regional Impact (DRI)"},"correct":"d"},{"num":3,"text":"A planned unit development (PUD) is designed to produce all of the following, EXCEPT:","choices":{"a":"High density of improvements (buildings)","b":"Single-family homes that are separated from other types of use","c":"Maximum use of common areas","d":"Open spaces"},"correct":"b"},{"num":4,"text":"Which of the following would NOT be a benefit of zoning ordinances?","choices":{"a":"Ensure that future land uses are compatible","b":"Ensure property appreciation","c":"Ensure property owners are protected from encroachment by undesirable uses","d":"Ensure that properties will be adequately serviced by utilities"},"correct":"b"},{"num":5,"text":"Which zoning category is typically based on density?","choices":{"a":"Public","b":"Residential","c":"Industrial","d":"Commercial"},"correct":"b"},{"num":6,"text":"A homeowner had their plans approved to build a new home, and commenced construction. Several weeks into construction, a flood caused a nearby waterway to erode and reduced the setback lines below the acceptable limits. The homeowner would need to apply to the zoning board of adjustment for which of the following?","choices":{"a":"Special exception","b":"Non-conforming use","c":"Variance","d":"Commercial zoning permit that allows smaller setbacks"},"correct":"c"},{"num":7,"text":"The Interstate Land Sales Full Disclosure Act generally applies to which of the following?","choices":{"a":"The sale or lease of 100 or more unimproved lots","b":"The sale of 100 or more unimproved lots","c":"The sale or lease of 100 or more unimproved lots by an out-of-state developer","d":"The sale or lease of any unimproved lots by an out-of-state developer Use the following information to answer questions 8 and 9. A developer wants to build single-family homes on a tract of land that has 2,000 feet of front footage along a road, and is 1,198 feet deep. Two streets within the proposed subdivision are planned to be 33 feet wide and 1,198 and 2,000 feet long."},"correct":"a"},{"num":8,"text":"Approximately, how many usable acres are there for building?","choices":{"a":"55.0","b":"52.6","c":"50.2","d":"48.6"},"correct":"b"},{"num":9,"text":"If the lot sizes are going to be 100 x 150 feet each, approximately how many buildable lots will be available to the developer?","choices":{"a":"148","b":"157","c":"153 d. Reicon Publishing, LLC"},"correct":"c"}]},"17":{"title":"Environmental Issues Affecting Real Estate Transactions","questions":[{"num":1,"text":"The Comprehensive Environmental Response, Compensation and Liability ACT (CERCLA) was created to:","choices":{"a":"Compensate landowners that are required to clean up environmentally hazardous material on their property","b":"Clean up hazardous land sites purchased by corporate landowners","c":"Establish a fund of monies to allow federal agencies to identify corporations that handle toxic materials","d":"Establish a fund of monies to respond to release of hazardous substances that may endanger the public"},"correct":"d"},{"num":2,"text":"Potentially responsible parties that may be responsible for clean-up expenses at sites with hazardous substances include which of the following?","choices":{"a":"Current and past owners","b":"Operators and transporters","c":"Generators of hazardous waste","d":"All of the above"},"correct":"d"},{"num":3,"text":"All the following are examples of due diligence in environmental site assessment, EXCEPT:","choices":{"a":"Phase 1: Investigate available records before purchasing property","b":"Phase 2: Conduct soil and water testing","c":"Phase 3: Conduct remediation if the site is contaminated","d":"Phase 4: Initiate a lawsuit against previous owners who contaminated the site"},"correct":"d"},{"num":4,"text":"All of the following construction materials may contain asbestos, EXCEPT:","choices":{"a":"Ceiling tiles","b":"Aluminum wiring","c":"Flooring","d":"Insulation"},"correct":"b"},{"num":5,"text":"What is the best course of action to take once asbestos is discovered?","choices":{"a":"Open all windows and doors while removing","b":"Simply leave it in place because all of the hazardous fibers have been released","c":"Before remodeling, consult properly trained professionals on how to remove it","d":"Not necessary to do anything if the structure is to be demolished Reicon Publishing, LLC"},"correct":"c"},{"num":6,"text":"Radon is a colorless, odorless radioactive gas caused by the breakdown of:","choices":{"a":"Chemicals used to treat lawns","b":"Uranium in soil, rock and water","c":"Pesticides that have leached into the water system","d":"Gas fumes from automobiles"},"correct":"b"},{"num":7,"text":"What is the most common method of radon remediation?","choices":{"a":"Subslab ventilation","b":"Replacement of the insulation","c":"Air filtration systems in every living space","d":"Attic ventilation"},"correct":"a"},{"num":8,"text":"If a home contains radon gas, where is it usually discovered?","choices":{"a":"On the second and third stories","b":"On the lower levels, such as basements and first floors","c":"In storage areas where lawn chemicals are stored","d":"On the upper floors in high-rise apartment buildings"},"correct":"b"},{"num":9,"text":"Exposure to radon levels above four picocuries per liter (pCi/L) of air is a leading cause of which disease?","choices":{"a":"Kidney disease","b":"Diabetes","c":"Lung cancer","d":"Heart disease"},"correct":"c"},{"num":10,"text":"Sellers of properties containing lead-based paint must:","choices":{"a":"Remediate the lead-based paint hazards before the closing","b":"Disclose the existence of lead-based paint, if known","c":"Include the EPA lead hazard information brochure if the house was built before 1968","d":"Conduct tests to determine if the house contains lead-based paint if requested by the buyer"},"correct":"b"}]},"18":{"title":"Property Management","questions":[{"num":1,"text":"Why has property management grown in importance as a real estate specialty?","choices":{"a":"The DBPR requires a lawyer handle the management of all income-producing properties other than single-family homes.","b":"All property management companies must have a licensed property manager on staff.","c":"Owners are absent from the property.","d":"Property managers who reside at the property must be licensed."},"correct":"c"},{"num":2,"text":"What is the primary goal of a property manager?","choices":{"a":"Ensure the safety of the residents by removal of all potential hazardous conditions","b":"Obtain the highest possible net income for the landlord and protect the owner\u2019s investment","c":"Ensure the property has current liability insurance","d":"Ensure that all rents are collected on time and eviction notices are initiated for uncollectable rent payments"},"correct":"b"},{"num":3,"text":"Which of the following activities requires a real estate license in Florida?","choices":{"a":"On-site salaried employee showing available units and working in a leasing capacity","b":"Property manager who collects a percentage of lease income collected","c":"Rental agent receiving a portion of the first month\u2019s rent as compensation","d":"On-site property manager collecting rents"},"correct":"c"},{"num":4,"text":"A property manager must have all of the following skills or knowledge to perform their job, EXCEPT:","choices":{"a":"Know how to file court documents to evict tenants","b":"Have knowledge of local, state and national codes and regulations","c":"Have the ability to supervise others","d":"Have knowledge of how to advertise and market rental properties"},"correct":"a"},{"num":5,"text":"Which of the following rental activities would require a license in Florida?","choices":{"a":"Renting hotel rooms for longer than three nights","b":"Managing a community association with a budget of more than $50,000 per year","c":"Presenting leases for an apartment unit for a salary","d":"Managing a community association with ten or more units Reicon Publishing, LLC"},"correct":"d"},{"num":6,"text":"The time required to terminate a month-to-month residential tenancy at will is:","choices":{"a":"30 days","b":"15 days","c":"60 days","d":"45 days"},"correct":"b"},{"num":7,"text":"All the following are requirements of a tenancy for years, EXCEPT:","choices":{"a":"It must be in writing.","b":"It must have a definite beginning and ending date.","c":"It must be one year or longer in duration.","d":"It must be signed by the landlord and two witnesses."},"correct":"c"},{"num":8,"text":"All of the following correctly apply to a sublease, EXCEPT:","choices":{"a":"It can be part of the property covered in the original lease.","b":"It can be for all of the property for the entire period.","c":"It can be for less than the entire time period covered in the original lease.","d":"It can be for part of the property for less than the entire time period."},"correct":"b"},{"num":9,"text":"What is the purpose of the Florida Residential Landlord and Tenant Act?","choices":{"a":"Set minimum time periods allowable for leases","b":"Create a balance of rights between landlord and tenant","c":"Set maximum rates landlords can charge per square foot","d":"Set maximum amounts for deposit monies"},"correct":"b"},{"num":10,"text":"When may the landlord enter the tenant\u2019s premises without permission?","choices":{"a":"To list the property for sale","b":"To make necessary or agreed-upon repairs","c":"To preserve the premises","d":"To inspect the premises"},"correct":"c"},{"num":11,"text":"A real estate licensee tells a family with children that a current rental listing in the MLS is not available for lease. What is this considered to be?","choices":{"a":"Blockbusting","b":"Steering","c":"Redlining","d":"Acceptable business practice if directed by the landlord"},"correct":"b"},{"num":12,"text":"Which violation by a lending company exists if loans are not made in a particular neighborhood due to the aging population of residents?","choices":{"a":"Steering","b":"Redlining","c":"Blockbusting","d":"Sound financial decision"},"correct":"b"},{"num":13,"text":"A new brokerage is opening an office in a building that was built in the 1980s. What must the brokerage office do to comply with the Americans with Disabilities Act of 1990 (ADA)?","choices":{"a":"The new brokerage must make all necessary modifications to remove barriers for handicapped persons.","b":"Since the building was constructed before the ADA became effective, the new brokerage does not have to make any modifications to the property.","c":"Since the brokerage was formed after 1990, they would not be required to make any modifications to the property.","d":"The new brokerage must remove barriers that can be accomplished without much difficulty or expense. Reicon Publishing, LLC"},"correct":"d"}]}};
+
+let state = {
+  ch: null,
+  mode: 'learn',
+  learn: { idx: 0, answered: false, selected: null, score: {c:0,w:0}, order: [], done: false },
+  test: { answers: {}, submitted: false },
+  mastery: {}
+};
+
+try { const s = sessionStorage.getItem('flb_mastery'); if(s) state.mastery = JSON.parse(s); } catch(e){}
+function saveMastery(){ try{ sessionStorage.setItem('flb_mastery', JSON.stringify(state.mastery)); }catch(e){} }
+function getMastered(){ return Object.values(state.mastery).filter(v=>v>=2).length; }
+
+// ---- SIDEBAR ----
+function buildSidebar(){
+  const el = document.getElementById('chapter-list');
+  el.innerHTML = '';
+  for(let c=1;c<=18;c++){
+    const d = QUIZ_DATA[c];
+    if(!d) continue;
+    const tot = d.questions.length;
+    const mas = d.questions.filter(q=>(state.mastery[c+'_'+q.num]||0)>=2).length;
+    const pct = Math.round(mas/tot*100);
+    const btn = document.createElement('button');
+    btn.className = 'chapter-btn'+(state.ch==c?' active':'');
+    btn.innerHTML = `<span class="chapter-num">${c}</span><span class="chapter-title-text">${d.title}</span><span class="chapter-badge">${tot}</span>`;
+    btn.onclick = ()=>selectCh(c);
+    el.appendChild(btn);
+    const bar = document.createElement('div');
+    bar.className = 'ch-progress-bar';
+    bar.innerHTML = `<div class="ch-progress-fill" style="width:${pct}%"></div>`;
+    el.appendChild(bar);
+  }
+}
+
+// ---- SELECT CHAPTER ----
+function selectCh(c){
+  state.ch = c;
+  state.mode = 'learn';
+  const tot = QUIZ_DATA[c].questions.length;
+  state.learn = { idx:0, answered:false, selected:null, score:{c:0,w:0}, order:shuffle(range(tot)), done:false, wrong:new Set() };
+  state.test = { answers:{}, submitted:false };
+  buildSidebar();
+  renderChapter();
+}
+
+// ---- RENDER CHAPTER ----
+function renderChapter(){
+  const d = QUIZ_DATA[state.ch];
+  document.getElementById('main-content').innerHTML = `
+    <div style="background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;">
+      <div class="chapter-header">
+        <h1>Chapter ${state.ch}: ${d.title}</h1>
+        <div class="chapter-meta">
+          <span>📋 ${d.questions.length} questions</span>
+          <span>✅ ${d.questions.filter(q=>(state.mastery[state.ch+'_'+q.num]||0)>=2).length} mastered</span>
+        </div>
+      </div>
+      <div class="mode-bar">
+        <button class="mode-btn ${state.mode==='learn'?'active':''}" onclick="setMode('learn')">🎯 Learn</button>
+        <button class="mode-btn ${state.mode==='test'?'active':''}" onclick="setMode('test')">📝 Test</button>
+      </div>
+    </div>
+    <div id="mode-content"></div>
+  `;
+  renderMode();
+}
+
+function setMode(m){
+  state.mode = m;
+  document.querySelectorAll('.mode-btn').forEach(b=>{
+    b.classList.toggle('active', (m==='learn'&&b.textContent.includes('Learn'))||(m==='test'&&b.textContent.includes('Test')));
+  });
+  if(m==='learn'){
+    const tot = QUIZ_DATA[state.ch].questions.length;
+    state.learn = { idx:0, answered:false, selected:null, score:{c:0,w:0}, order:shuffle(range(tot)), done:false, wrong:new Set() };
+  }
+  renderMode();
+}
+
+function renderMode(){
+  const mc = document.getElementById('mode-content');
+  if(!mc) return;
+  if(state.mode==='learn') mc.innerHTML = buildLearn();
+  else mc.innerHTML = buildTest();
+  if(state.mode==='test') attachTestEvents();
+  document.getElementById('stat-mastered').textContent = getMastered();
+}
+
+// ============ LEARN MODE ============
+function buildLearn(){
+  const { idx, answered, selected, score, order, done } = state.learn;
+  const qs = QUIZ_DATA[state.ch].questions;
+  const tot = qs.length;
+
+  if(done){
+    const pct = Math.round(score.c/tot*100);
+    const da = 2*Math.PI*58, off = da*(1-pct/100);
+    const col = pct>=70?'var(--green)':pct>=50?'var(--yellow)':'var(--red)';
+    return `<div class="learn-wrap"><div class="results-wrap">
+      <div class="score-ring">
+        <svg viewBox="0 0 140 140"><circle class="track" cx="70" cy="70" r="58"/><circle class="fill" cx="70" cy="70" r="58" stroke="${col}" stroke-dasharray="${da}" stroke-dashoffset="${off}" transform="rotate(-90 70 70)"/></svg>
+        <div class="score-number"><div class="score-pct" style="color:${col}">${pct}%</div><div class="score-sub">${score.c}/${tot}</div></div>
+      </div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:21px;margin-bottom:6px">${pct>=75?'🎉 Exam-Ready!':pct>=60?'📈 Getting There!':'📚 Keep Grinding!'}</h2>
+      <p style="color:var(--muted);font-size:13.5px;margin-bottom:8px">Chapter ${state.ch} — State exam requires <strong style="color:var(--text)">75%</strong></p>
+      <div class="result-breakdown">
+        <div class="result-stat"><div class="result-stat-num g">${score.c}</div><div class="result-stat-lbl">Correct</div></div>
+        <div class="result-stat"><div class="result-stat-num r">${score.w}</div><div class="result-stat-lbl">Incorrect</div></div>
+        <div class="result-stat"><div class="result-stat-num b">${tot}</div><div class="result-stat-lbl">Total</div></div>
+      </div>
+      <div class="result-actions">
+        <button class="result-btn" onclick="restartLearn()">↺ Retry Chapter</button>
+        <button class="result-btn" onclick="restartLearn(true)">🔁 Wrong Only</button>
+        <button class="result-btn primary" onclick="setMode('test')">📝 Take Test</button>
+      </div>
+    </div></div>`;
+  }
+
+  const q = qs[order[idx]];
+  const pct = Math.round(idx/tot*100);
+
+  const choicesHtml = Object.entries(q.choices).map(([lt, txt])=>{
+    let cls = '';
+    if(answered){
+      if(lt===q.correct) cls=' correct';
+      else if(lt===selected) cls=' wrong';
+      else cls=' missed';
+    }
+    return `<button class="choice${cls}${answered?' answered':''}" onclick="answerQ('${lt}')" data-letter="${lt}">
+      <span class="choice-letter">${lt}</span><span>${txt}</span>
+    </button>`;
+  }).join('');
+
+  const feedbackHtml = answered ? buildFeedback(q, selected) : '';
+
+  return `<div class="learn-wrap"><div class="learn-container">
+    <div class="learn-topbar">
+      <span style="font-size:13px;color:var(--muted);white-space:nowrap;font-weight:600">${idx+1}<span style="font-weight:400;color:var(--border)"> / </span>${tot}</span>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="score-pill"><span class="c">✓ ${score.c}</span><span class="w">✗ ${score.w}</span></div>
+    </div>
+    <div class="learn-q-card">
+      <div class="q-num-badge">Q${q.num}</div>
+      <div class="learn-q-text">${q.text}</div>
+    </div>
+    <div class="choices-grid">${choicesHtml}</div>
+    ${feedbackHtml}
+    <button class="next-btn" id="next-btn" onclick="nextQ()" ${answered?'':'disabled'}>
+      ${idx<tot-1?'Next Question →':'See Results →'}
+    </button>
+  </div></div>`;
+}
+
+function buildFeedback(q, selected){
+  const isCorrect = selected === q.correct;
+  const correctText = q.choices[q.correct] || '';
+  
+  if(isCorrect){
+    return `<div class="feedback-box correct-fb" style="display:block">
+      <div class="feedback-header correct-h">✓ Correct!</div>
+      <div class="feedback-answer-row">
+        <span class="feedback-answer-lbl">${q.correct.toUpperCase()}.</span>
+        <span>${correctText}</span>
+      </div>
+    </div>`;
+  } else {
+    // Wrong answer — show answer + trigger AI explanation
+    return `<div class="feedback-box wrong-fb" style="display:block" id="feedback-box">
+      <div class="feedback-header wrong-h">✗ Not quite — here's the correct answer:</div>
+      <div class="feedback-answer-row">
+        <span class="feedback-answer-lbl">${q.correct.toUpperCase()}.</span>
+        <span>${correctText}</span>
+      </div>
+      <div class="feedback-explanation" id="explanation-area">
+        <div class="explanation-loading">
+          <span>Generating explanation</span>
+          <span class="dot-anim"><span>.</span><span>.</span><span>.</span></span>
+        </div>
+      </div>
+    </div>`;
+  }
+}
+
+async function getExplanation(q, selectedLetter){
+  const expArea = document.getElementById('explanation-area');
+  if(!expArea) return;
+
+  const selectedText = q.choices[selectedLetter] || '';
+  const correctText = q.choices[q.correct] || '';
+  const allChoices = Object.entries(q.choices).map(([l,t])=>`${l.toUpperCase()}. ${t}`).join('\n');
+
+  const prompt = `You are a Florida Real Estate Broker exam tutor. A student answered a practice question incorrectly.
+
+Question: "${q.text}"
+
+All answer choices:
+${allChoices}
+
+The student chose: ${selectedLetter.toUpperCase()}. ${selectedText}
+The correct answer is: ${q.correct.toUpperCase()}. ${correctText}
+
+In 2-3 concise sentences, explain WHY the correct answer is right and why the student's chosen answer is wrong. Be specific to Florida real estate law/practice. Be direct and educational, not condescending. Do not use any markdown formatting like bold or bullets — plain sentences only.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        system: 'You are a concise Florida Real Estate Broker exam tutor. Always respond in 2-3 plain sentences. No markdown, no bullet points.',
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const rawText = await res.text();
+    let explanation = '';
+    try {
+      const data = JSON.parse(rawText);
+      if (data.content && Array.isArray(data.content)) {
+        explanation = data.content.find(b => b.type === 'text')?.text || '';
+      } else if (data.error) {
+        explanation = 'API error: ' + data.error.message;
+      } else {
+        explanation = 'Unexpected response: ' + rawText.slice(0, 200);
+      }
+    } catch(parseErr) {
+      explanation = 'Parse error: ' + rawText.slice(0, 200);
+    }
+    if(expArea) expArea.innerHTML = `<span>${explanation || 'No explanation returned.'}</span>`;
+  } catch(err) {
+    if(expArea) expArea.innerHTML = `<span style="color:var(--muted)">Network error: ${err.message}</span>`;
+  }
+}
+
+function answerQ(letter){
+  if(state.learn.answered) return;
+  const qs = QUIZ_DATA[state.ch].questions;
+  const q = qs[state.learn.order[state.learn.idx]];
+  state.learn.selected = letter;
+  state.learn.answered = true;
+  const correct = letter === q.correct;
+  if(correct) state.learn.score.c++;
+  else state.learn.score.w++;
+
+  const key = state.ch+'_'+q.num;
+  if(correct) state.mastery[key] = Math.min(3,(state.mastery[key]||0)+1);
+  else { state.mastery[key] = Math.max(0,(state.mastery[key]||0)-1); state.learn.wrong.add(q.num); }
+  saveMastery();
+
+  renderMode();
+
+  // Trigger AI explanation only if wrong
+  if(!correct){
+    getExplanation(q, letter);
+  }
+}
+
+function nextQ(){
+  const tot = QUIZ_DATA[state.ch].questions.length;
+  if(state.learn.idx < tot-1){
+    state.learn.idx++;
+    state.learn.answered = false;
+    state.learn.selected = null;
+    renderMode();
+  } else {
+    state.learn.done = true;
+    renderMode();
+  }
+}
+
+function restartLearn(wrongOnly=false){
+  const qs = QUIZ_DATA[state.ch].questions;
+  let pool;
+  if(wrongOnly){
+    const wrongNums = state.learn.wrong;
+    if(!wrongNums || wrongNums.size === 0){ showToast("No wrong answers this session!", "green"); return; }
+    pool = qs.map((q,i)=>i).filter(i => wrongNums.has(qs[i].num));
+    if(!pool.length){ showToast("No wrong answers this session!", "green"); return; }
+  } else {
+    pool = range(qs.length);
+  }
+  const prevWrong = state.learn.wrong;
+  state.learn = { idx:0, answered:false, selected:null, score:{c:0,w:0}, order:shuffle(pool), done:false, wrong: wrongOnly ? new Set() : new Set() };
+  renderMode();
+}
+
+// ============ TEST MODE ============
+function buildTest(){
+  const qs = QUIZ_DATA[state.ch].questions;
+  const { answers, submitted } = state.test;
+
+  if(submitted){
+    let cor=0;
+    qs.forEach((q,i)=>{ if(answers[i]===q.correct) cor++; });
+    const tot=qs.length, pct=Math.round(cor/tot*100);
+    const da=2*Math.PI*58, off=da*(1-pct/100);
+    const col=pct>=70?'var(--green)':pct>=50?'var(--yellow)':'var(--red)';
+    return `<div class="test-wrap">
+      <div class="results-wrap">
+        <div class="score-ring">
+          <svg viewBox="0 0 140 140"><circle class="track" cx="70" cy="70" r="58"/><circle class="fill" cx="70" cy="70" r="58" stroke="${col}" stroke-dasharray="${da}" stroke-dashoffset="${off}" transform="rotate(-90 70 70)"/></svg>
+          <div class="score-number"><div class="score-pct" style="color:${col}">${pct}%</div><div class="score-sub">${cor}/${tot}</div></div>
+        </div>
+        <h2 style="font-family:'Syne',sans-serif;font-size:21px;margin-bottom:6px">${pct>=75?'🎉 Passing Score!':pct>=50?'📈 Keep Going!':'📚 More Study Needed'}</h2>
+        <p style="color:var(--muted);font-size:13.5px;margin-bottom:6px">State exam = 75% minimum • You scored ${pct}%</p>
+        <div class="result-breakdown">
+          <div class="result-stat"><div class="result-stat-num g">${cor}</div><div class="result-stat-lbl">Correct</div></div>
+          <div class="result-stat"><div class="result-stat-num r">${tot-cor}</div><div class="result-stat-lbl">Incorrect</div></div>
+        </div>
+        <div class="result-actions">
+          <button class="result-btn" onclick="retakeTest()">↺ Retake</button>
+          <button class="result-btn" id="review-btn" onclick="showReview()">📋 Review</button>
+          <button class="result-btn primary" onclick="setMode('learn')">🎯 Back to Learn</button>
+        </div>
+      </div>
+      <div class="test-container" id="test-review" style="display:none;padding-bottom:48px;"></div>
+    </div>`;
+  }
+
+  const answered = Object.keys(answers).length;
+  const tot = qs.length;
+  const pct = Math.round(answered/tot*100);
+
+  const qHtml = qs.map((q,i)=>`
+    <div class="test-question" id="tq-${i}">
+      <div class="test-q-header">
+        <span>Question ${q.num}</span>
+        <span id="ts-${i}" style="color:${answers[i]?'var(--green)':'var(--muted)'}">${answers[i]?'● Answered':'○ Unanswered'}</span>
+      </div>
+      <div class="test-q-body">${q.text}</div>
+      <div class="test-choices">
+        ${Object.entries(q.choices).map(([l,t])=>`
+          <button class="test-choice${answers[i]===l?' selected':''}" onclick="pickTest(${i},'${l}')">
+            <span class="test-choice-lbl">${l}</span><span>${t}</span>
+          </button>`).join('')}
+      </div>
+    </div>`).join('');
+
+  return `<div class="test-wrap"><div class="test-container">
+    <div class="test-topbar">
+      <div class="progress-track"><div class="progress-fill" id="tpbar" style="width:${pct}%"></div></div>
+      <span style="font-size:13px;color:var(--muted);white-space:nowrap;font-weight:500" id="t-counter">${answered}/${tot} answered</span>
+    </div>
+    ${qHtml}
+    <div class="test-submit-wrap">
+      <button class="test-submit" onclick="submitTest()">Submit Test →</button>
+    </div>
+  </div></div>`;
+}
+
+function pickTest(qi, letter){
+  if(state.test.submitted) return;
+  state.test.answers[qi] = letter;
+  const card = document.getElementById('tq-'+qi);
+  if(card){
+    card.querySelectorAll('.test-choice').forEach(b=>b.classList.toggle('selected',b.querySelector('.test-choice-lbl').textContent===letter));
+    const ts = document.getElementById('ts-'+qi);
+    if(ts){ ts.textContent='● Answered'; ts.style.color='var(--green)'; }
+  }
+  const ans=Object.keys(state.test.answers).length, tot=QUIZ_DATA[state.ch].questions.length;
+  const pb=document.getElementById('tpbar'); if(pb) pb.style.width=Math.round(ans/tot*100)+'%';
+  const tc=document.getElementById('t-counter'); if(tc) tc.textContent=`${ans}/${tot} answered`;
+}
+
+function submitTest(){
+  const tot=QUIZ_DATA[state.ch].questions.length;
+  const ans=Object.keys(state.test.answers).length;
+  if(ans<tot && !confirm(`${ans}/${tot} answered. Submit anyway?`)) return;
+  state.test.submitted=true;
+  QUIZ_DATA[state.ch].questions.forEach((q,i)=>{
+    const key=state.ch+'_'+q.num;
+    if(state.test.answers[i]===q.correct) state.mastery[key]=Math.min(3,(state.mastery[key]||0)+1);
+  });
+  saveMastery(); buildSidebar(); renderMode();
+}
+
+function retakeTest(){
+  state.test={answers:{},submitted:false};
+  renderMode();
+}
+
+function showReview(){
+  const qs=QUIZ_DATA[state.ch].questions;
+  const {answers}=state.test;
+  const rv=document.getElementById('test-review');
+  if(!rv) return;
+  rv.style.display='block';
+  rv.innerHTML=qs.map((q,i)=>{
+    const ua=answers[i], cor=q.correct, ok=ua===cor;
+    return `<div class="test-question" style="margin-bottom:20px">
+      <div class="test-q-header"><span>Q${q.num}</span><span style="color:${ok?'var(--green)':'var(--red)'}">${ok?'✓ Correct':'✗ Incorrect'}</span></div>
+      <div class="test-q-body">${q.text}</div>
+      <div class="test-choices">
+        ${Object.entries(q.choices).map(([l,t])=>`<div class="test-choice${l===cor?' correct':l===ua&&!ok?' wrong':''}" style="cursor:default">
+          <span class="test-choice-lbl">${l}</span><span>${t}</span></div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+  rv.scrollIntoView({behavior:'smooth'});
+  document.getElementById('review-btn').textContent='▲ Hide';
+  document.getElementById('review-btn').onclick=()=>{rv.style.display='none';document.getElementById('review-btn').textContent='📋 Review';document.getElementById('review-btn').onclick=showReview;};
+}
+
+function attachTestEvents(){}
+
+// ---- UTILS ----
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]; } return a; }
+function range(n){ return [...Array(n).keys()]; }
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast show '+type;
+  setTimeout(()=>t.className='toast',2600);
+}
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e=>{
+  if(state.mode==='learn' && state.ch){
+    if(!state.learn.answered && ['a','b','c','d'].includes(e.key.toLowerCase())){
+      answerQ(e.key.toLowerCase());
+    }
+    if(e.key==='Enter' && state.learn.answered && !state.learn.done) nextQ();
+  }
+});
+
+buildSidebar();
+</script>
+</body>
+</html>
